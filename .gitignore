@@ -1,1 +1,10 @@
-lecture.slides.html
+output/
+*.html
+*.pdf
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+.pytest_cache/
+.DS_Store

@@ -396,3 +396,133 @@ Placement notes:
 ## Appendix B: a note on the source reviews
 
 The content review's original row for the committed key quoted the first four characters of the key value. That fragment has not been carried into this report. The finance review did not mention the key.
+
+---
+
+## Rewrite status
+
+Added during the rewrite of 23 December 2026. The findings above are left as written. This section records what the rewrite has done about each of them and what is waiting for the course owner. The specification the rewrite follows is `REWRITE_BLUEPRINT.md` in the repository root; its section 6 maps every finding to the notebook or file that deals with it.
+
+### Status of every finding
+
+The rewrite is complete: the shared module, data, tests and environment files, the seven teaching notebooks (`1_time_series_pandas.ipynb` to `7_alpha_beta_and_the_2009_crash.ipynb`), the lab and the minimal edits to the assessment brief. An independent verification pass then ran everything from a fresh environment with the network blocked, and its points were fixed (`REWRITE_BLUEPRINT.md` section 12). "nb4 s6" below means notebook 4, section 6.
+
+Status words: **Closed** (dealt with in the files), **Part** (the teaching side is done and the rest waits for the owner), **Owner** (not changed, by decisions 7 and 8; set out in the Owner box below), **Gone** (the content the finding was about no longer exists).
+
+| Finding | Status | Where |
+|---|---|---|
+| E1 | Closed | The committed constituent list and prices are the default. nb4 s2 (optional) shows the live request and selects the table by `"Ticker" in table.columns`, with a fallback to the committed list. |
+| E2, E3 | Closed | The lab has one run cell driven by `EXTENSION`, with the correct keyword for each function and one set of result names. |
+| E4 | Closed | `data/amd_prices.csv` has plain `YYYY-MM-DD` dates; the lab's default date filter returns 505 rows and prints the count. |
+| E5 | Closed | nb3 s5 teaches short selling first. nb4 s5 shows the original legend, labelled as wrong on purpose, then computes and charts the short and long/short profit. |
+| E6 | Closed | nb4 s6(a) names survivorship bias and measures it against QQEW; nb4 exercise 5 puts it in growth per year. |
+| E7 | Closed | nb5 s5 says what the design cannot show; nb7 s5 shows the "significant" alpha of the survivor universe. |
+| E8 | Closed | nb5 s2 to s4 run the original loop, find the truncated windows from the output and repeat the experiment with `bt.window_dates`, which refuses an incomplete window. |
+| E9 | Closed | nb5 s1 "What this is not"; nb5 s8 builds the rebalanced strategy from chained windows. |
+| E10 | Closed | nb5 s5 to s7: overlap, autocorrelation, non-overlapping samples and their standard errors. |
+| E11 | Closed | nb4 s6(b): the benchmark must be something you could have held, with total returns and the same weighting. |
+| E12 | Closed | nb4 s6(d) and s8; the formation window is a true 12 months. |
+| E13 | Closed | nb4 s6(c) and `bt.eligible_tickers`; nb5 exercise 1. |
+| E14 | Closed | The lab keeps `profit_and_loss` and `return_on_investment` and adds peak capital, return on peak capital, a money-weighted return and buy and hold, with a paragraph on why the original ROI misleads. |
+| E15 | Closed | The lab text describes the real files; the doubled column fallback is gone. |
+| E16 | Closed | nb3 s6 classification table; only the stochastic formulas are given, and the assessed rules are named without being taught. |
+| E17 | Closed | The image is deleted; nb3 s1 has a small table with a source for each entry. |
+| E18 | Closed | nb3 s2 and its table of where each idea appears in the week. |
+| E19 | Closed | nb3 s4. |
+| E20 | Closed | nb3 s8 (optional), worded "often called", with the source. |
+| E21 | Closed | nb3 s1: a working definition and a sourced fee sentence. |
+| E22 | Part | Teaching: nb2 s4 and exercise 3 state the execution assumption. The brief is unchanged: Owner item A. |
+| E23, E24, E26 | Owner | Brief unchanged: Owner items B, C and D. |
+| E25 | Part | nb3 s2, s3 and s6 say what the evidence does and does not cover. The brief's wording is Owner item F. |
+| E27 | Owner | No key is in the working tree and nothing uses NewsAPI. Revoking the key that remains in the history is the key owner's action (decision C11, Owner item L). |
+| E28 | Closed | `requirements.txt` is the course-wide core block plus this week's extras; `textblob` is gone; no notebook has a pip cell; a fresh install works. |
+| E29 | Closed | No `inplace=True` anywhere. |
+| E30 | Gone | Both notebooks were rewritten; dates in prose are printed from `bt.window_dates`. |
+| G1 | Closed | Notebooks 1 and 2. |
+| G2 | Closed | nb1 s2, s7 and s8; `nlargest` is explained at first use in nb4; `.squeeze()` is not used. |
+| G3 | Closed | nb3 s5; nb4 s5. |
+| G4 | Closed | nb3 s7; the checklist in nb7 s8. |
+| G5 | Closed | Notebook 6. |
+| G6 | Closed | nb1 s1; nb4 s1 (the adjusted NVDA price, with the split source). `auto_adjust=True` is written explicitly in every download call. |
+| G7 | Owner | Owner item E. nb2 exercise 5 (optional) gives practice with a class. |
+| G8 | Closed | nb3 s2, s3, s6 and s9. |
+| G9 | Closed | nb3 s7; nb6 s7; nb7 s6 and s7. |
+| G10 | Closed | Every notebook runs offline from `data/`; `data/README.md` records source and date. |
+| G11 | Closed | README in the course-wide order, `.devcontainer/devcontainer.json`, `pytest.ini`. |
+| G12 | Closed | The lab has a worked loop-with-state example on a different task, a hand-worked five-price example and a self-check. Solutions are withheld (see below). |
+| G13 | Closed | "What did we find?" in nb4 s8, nb5 s5 and s9, nb6 s6, nb7 s5 and s7. |
+| G14, G15 | Part | Taught in nb2 and nb6 (including nb6 exercise 5). The deliverables in the brief are Owner item G. |
+| S1 | Closed | Numbered notebooks, the README contents table, "Before you start" and "Next" in each notebook. |
+| S2 | Closed | The lab is framed as a contrarian contrast, with a closing question on the momentum version; nb3 exercise 1. |
+| S3 | Closed | Order of nb3; industry context is one optional section. |
+| S4 | Closed | Section order of nb4. |
+| S5 | Closed | `backtest_tools.py` with tests; each function is written step by step in a notebook first (table in nb4 s7). |
+| S6 | Owner | Owner item H. |
+| P1 | Closed | Objectives, time, recap and "Next" in all seven notebooks; objectives and time in the lab. |
+| P2 | Closed | Predict prompts and five exercises with collapsed solutions in each notebook. |
+| P3 | Closed | nb4 s2 prints the shape and first columns of each table. |
+| P4 | Closed | Snake case and descriptive names throughout. |
+| P5, P6 | Closed | Lab rules stated point by point; stubs raise `NotImplementedError` with a message; the cells that fail until a function is written are labelled. |
+| P7 | Part | The standard AI paragraph is in the README, the lab and the brief; "Using AI well" is nb6 s8. The rest is Owner items H and K. |
+| P8 | Closed | No slogans and no table of firms presented as a ranking. |
+| P9 | Closed | Titles, axis labels, units and legends on every chart; log axes carry plain tick labels. |
+| P10 | Closed | ASX data in notebooks 1, 2, 6 and 7, and offered in the lab. |
+| P11 | Closed | nb5 s1. |
+| P12 | Part | nb1 s6 defines the EMA with `adjust=False`. The brief's wording is Owner item F. |
+| X1, X2, X4, X5 | Gone | The old notebooks are replaced. nb3 has slide metadata on every cell and no `<style>` block. |
+| X3 | Closed | `Driehaus.png` and `hedge_funds.png` are deleted. |
+| X6 | Closed | Stored outputs are from one fresh top-to-bottom run of each notebook in one environment; execution counts are in order; no local path appears in any output. |
+| X7 | Closed | Plain `python3` kernelspec on all nine notebooks. |
+| X8 | Closed | Lab title, text, quotes and outputs redone. |
+| X9 | Closed | The listed typos and the lost LaTeX delimiters in the brief are fixed. Nothing else in the brief is changed. |
+| X10 | Closed | `.gitignore` and `requirements.txt` rewritten; the README gives the slide export command. |
+| X11 | Part | `Lab/AMD.csv` (1.09 MB) is replaced by `data/amd_prices.csv` (0.21 MB). Folder and file capitalisation is unchanged on purpose. `data/ndx_prices.csv` is about 1.97 MB and is kept as a plain CSV so that students can open it. |
+| X12 | Closed | Australian spelling; no em dashes in new text (the brief's original headings keep theirs). |
+
+**For the owner, beyond the brief:** the week's self-study time is now estimated at about 8.8 hours core and about 10.2 hours with the optional parts, which is above the 8 hours aimed for. The README table has the figures for each notebook. Whether to accept that or mark more as optional (the natural candidates are in notebook 7) is a workload decision.
+
+**Lab solutions.** A complete, executed solutions notebook for the lab exists. It is withheld and is not in this repository, in any commit or branch, because whether the lab is assessed is open (item J below). The course owner holds it.
+
+### Owner to confirm: the assessment brief in full
+
+The brief carries a short box that only names these points. The options and proposed wording are here.
+
+Cell numbers below are those used in the findings above, that is, the brief as it was before the rewrite added three markdown cells (the box at the top, and "Before you start" and "Using AI assistants" after the Background).
+
+> **Owner to confirm (assessment brief).** Nothing below has been changed. For each item the current text, the options and proposed wording are given.
+>
+> **A. Execution convention (E22; cells 3 and 9).** Current: "Trade at **next day close** (i.e., use yesterday's signal as today's position)" and "The backtest uses `position = signal.shift(1)`". With close-to-close returns the code means trading at the signal day's close, not the next day's.
+> - Option A1, signal-day close (matches the brief's own code and the default in notebook 2): "The signal for a day is computed from prices up to and including that day's close. Assume you trade at that same close. The position is held from then and first earns the return from that close to the next day's close. In code: `position = signal.shift(1)`."
+> - Option A2, next-day close: "The signal for a day is computed from prices up to and including that day's close. You trade at the next day's close. In code: `position = signal.shift(2)`." Cell 9 then needs `shift(2)`.
+> - Either way add: "A rule worded 'crosses above' and a rule worded 'is above' give the same long or cash position: you are long on every day the condition holds."
+>
+> **B. Part B: functions and scoring that are not in the notebook (E23; cells 22 and 25).** Current: "Use the provided functions ... `signal_ma_crossover(...)` ... `signal_macd(...)`" and "we use -2 to +2 for ROC buckets, and -1/+1 for MA and MACD signals as given above". No functions are provided and no scheme is given above.
+> - Option B1, design left to the team (fits the criterion "Sub-scores are standardised and justified"): replace the first with "Reuse the signal and backtest functions you wrote for Part A." and the guidance with "Put the three sub-scores on one scale of your choice (for example each between -1 and +1) and explain the choice."
+> - Option B2, scheme prescribed: state it in full on one scale, for example "ROC sub-score: +1 if ROC is above your Part A threshold, -1 if it is below minus that threshold, otherwise 0. MA sub-score: +1 if the fast average is above the slow one, otherwise -1. MACD sub-score: +1 if MACD is above its signal line, otherwise -1." If -2 to +2 buckets for ROC are wanted, the bucket boundaries must be given and the other two rescaled, or ROC carries twice the weight.
+> - In both: reconcile the rule "Long if `Score >= x`" with "x = 0 would mean any positive composite signal". Either "Long if `Score > x`" or "with x = 0 you are long whenever the score is zero or positive".
+> - Also decide whether students may import the course's `backtest_tools.py` (item I).
+>
+> **C. ROC units (E24; cells 1 and 11).** The formula multiplies by 100; the example threshold is `roc_threshold=0.03`, "more than 3%".
+> - Option C1, decimals: remove "× 100" from the formula; "an ROC of +0.05 (5%) over 10 days". Notebooks 1 to 7 use decimals.
+> - Option C2, per cent: keep the formula; "`roc_threshold=3` means go long if price has risen more than 3%".
+>
+> **D. Presentation date (E26; cell 0).** "the afternoon of 15 Feb 2026" has passed and was a Sunday. Option D1: "Presentation date and time: see the course site." Option D2: the new date.
+>
+> **E. The object-oriented criterion (G7; cell 2).** "Thoughtful implementation of object oriented methodology / structure where appropriate". Classes are now taught in week 3, before this assessment.
+> - Option E1, keep and point: add "(classes were taught in week 3, FM_yield_curve)".
+> - Option E2, soften: "Sensible use of functions, and of classes where they make the code clearer."
+> - Option E3, remove.
+>
+> **F. Background claims (E25, P12; cells 1 and 20).** The opening paragraph cites the continuation of past performance, which is evidence about ranking many shares over 3 to 12 months, as background for daily single-share indicator rules; the write-up prompt asks "Why might this work (behavioural explanation)?". Proposed additions if wanted: after the first paragraph, "That evidence is for portfolios of many shares ranked on 3 to 12 month returns. For rules that trade one share on daily indicators the evidence is much weaker, and at horizons of days to weeks individual shares tend to reverse."; prompt "Why might this work, and why might it not?"; after the MACD section, "An exponential moving average with span n gives the newest price weight 2/(n+1); in pandas use `ewm(span=n, adjust=False)`."; and "slower to react than ROC" qualified with "for typical window lengths".
+>
+> **G. Deliverables (G14, G15).** Currently total return, number of trades, equity curve, price chart. Options to add: buy-and-hold total return over the same dates; annualised return, volatility, Sharpe ratio (risk-free rate stated) and maximum drawdown; "a trade is one change of position"; results net of a stated cost per trade; parameters chosen on the first part of the sample and reported on the rest, or at least a statement of how they were chosen. Each of these is now taught (notebooks 2 and 6).
+>
+> **H. Structure and administration (S6, P7).** Not stated: team size; marks or weights; whether Part B is needed for a pass; presentation length; a common ticker and period for Part A (the brief "recommends" one). Assessors' GitHub usernames are in cell 0. May teams use an ASX ticker (the committed `data/asx_prices.csv` has five)?
+>
+> **I. The new teaching module (the same question arises in week 2; cross-check O2).** `backtest_tools.py` contains a general `backtest_signal(prices, signal)`, `count_trades` and `plot_trades`. If teams may import it, Part A Step 2 ("Backtest framework") is done for them and Part A reduces to one indicator function. Option I1: "You may import `backtest_tools.py`; say so in your README." Option I2: "Write your own backtest function; do not import `backtest_tools.py`." Recommended: I2 for Part A, since criterion 3 marks the backtest logic. Neither option is written into the brief as a rule (A32); it appears only in this box.
+>
+> **J. Is `Lab/Simple_Strategy.ipynb` assessed, and is it the current lab or has `FM_labs` superseded it?** Decides whether the solutions notebook, which is written but kept outside the repository, is published (see the lab note below). Also: is lab time counted as class time, as this rewrite assumes ?
+>
+> **K. AI wording and where the statement goes.** The added "Using AI assistants" cell is the course-wide paragraph (in the README) and asks teams to state how AI was used (decision C5). Confirm the paragraph, and choose the form of the statement. The cross-check recommends one form for the whole course: a file `AI_USE.md` in the team repository (week 2 proposes columns Date, Who, Tool, Used for, How it was checked). Until then the brief says only "Include your statement of AI use with your submission." Also confirm that the "Before you start" pointer cell and this cell may be added to the brief at all (they add no requirement that is marked).
+>
+> **L. The committed key (E27, C11).** Revocation at the provider is still outstanding and is the key owner's action.
