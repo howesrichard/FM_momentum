@@ -1,8 +1,8 @@
-"""Backtesting helper functions for week 4 (FM_momentum).
+"""Backtesting helper functions for Day 4 (FM_momentum).
 
 This module is a plain Python file that sits in the same folder as the
-notebooks. Each function is first written step by step in a notebook and then
-saved here, so that later notebooks can import it:
+notebooks. Most functions are first written step by step in a notebook and then
+saved here, so that later notebooks can import them:
 
     import backtest_tools as bt
 
@@ -10,7 +10,7 @@ saved here, so that later notebooks can import it:
     signal = bt.breakout_signal(prices["CBA.AX"])
     result = bt.backtest_signal(prices["CBA.AX"], signal)
 
-Conventions used throughout the week:
+Conventions used throughout the day:
 
 - Returns are simple returns written as decimals (0.01 is 1%), unless a name
   says "log".
@@ -23,7 +23,7 @@ Conventions used throughout the week:
 Where each group of functions is taught:
 
     loading data                  notebook 1 section 1, notebook 3, notebook 4
-    returns and equity curves     notebook 1 sections 3 and 9
+    returns and equity curves     notebook 1 sections 3 and 8
     the signal backtest           notebook 2
     cross-sectional momentum      notebooks 4 and 5
     performance measures, costs   notebook 6
@@ -196,7 +196,7 @@ def download_prices(tickers, start, end):
 # ---------------------------------------------------------------------------
 
 def simple_returns(prices):
-    """Simple returns, keeping the empty first row (week 5's version drops it).
+    """Simple returns, keeping the empty first row (Day 5's version drops it).
 
     The return on a day is that day's price over the previous day's price,
     minus 1. The first row has no previous price, so it is NaN. It is kept so
@@ -219,7 +219,7 @@ def simple_returns(prices):
 
 
 def log_returns(prices):
-    """Log returns, keeping the empty first row (week 5's version drops it).
+    """Log returns, keeping the empty first row (Day 5's version drops it).
 
     The log return on a day is the natural logarithm of that day's price over
     the previous day's price. Log returns add up over time; simple returns
@@ -700,7 +700,7 @@ def performance_summary(returns, risk_free_rate=0.0, periods_per_year=TRADING_DA
 def break_even_cost_bps(prices, signal, lag=1, upper_bps=500.0):
     """The trading cost at which a signal's net total return is exactly zero.
 
-    Found with scipy.optimize.brentq, the root finder from week 3: the net
+    Found with scipy.optimize.brentq, the root finder from Day 3: the net
     total return is a function of one unknown (the cost) that is positive at
     a cost of zero and negative at a high enough cost.
 

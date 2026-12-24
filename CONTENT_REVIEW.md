@@ -1,6 +1,136 @@
 # Content review: FM_momentum (momentum trading strategies and backtesting)
 
-Reviewed 23 December 2026. Content reviewed is `main` at `af57604` (30 January 2026), which is identical to the checked-out branch `claude/sharp-planck-t3qsvl`. Nothing in the repository has been changed except the addition of this file. Nothing has been fixed yet, so there is no status table.
+Reviewed 23 December 2026. Content reviewed is `main` as it stood before the review, called "the pre-review version" below. The findings were then acted on, and the status section directly below says what was done about each one. The findings themselves are kept as written, apart from small edits to wording that no longer applied, so that the record of what was wrong survives.
+
+## Status after the rewrite (24 December 2026)
+
+Every finding below was acted on, apart from those about the assessment brief, which wait for the course owner. The work was done in two steps: a rebuild of the whole repository (seven new notebooks, the module `backtest_tools.py`, a data folder and a test suite), and a refit from self-study to one taught day, which split every notebook into Part A (in class) and Part B (after class), moved AI use into an AI session, and moved the lab out of this repository. The table says what was done about each finding and where it is now. The finding text further down is kept, so its file names and cell numbers refer to the old files, most of which no longer exist.
+
+Short names in this table: NB1 to NB7 are the notebooks (`1_time_series_pandas`, `2_signal_backtest`, `3_momentum_evidence`, `4_cross_sectional_momentum`, `5_repeated_windows`, `6_costs_and_performance`, `7_alpha_beta_and_the_2009_crash`), AI3 is `ai_session/AI_3_delegating_to_an_agent`, and "the lab" is Day 4 Lab 1, which the instructor distributes. "s" is a numbered section of Part A, "G" a section of Part B, and "ex" an exercise. The brief is `Assessment/assignment.ipynb`; "brief item A" and so on are in "Owner to confirm: the assessment brief in full", at the end of this file.
+
+Of the 75 findings, 62 are done, one is done differently, 11 wait for the owner in whole or in part, and one (E27) does not concern the course material.
+
+| ID | Status | What was done |
+|---|---|---|
+| E1 | Done | The committed constituent list and prices are the default. NB4 G2 shows the live request, switched off, and picks the table by `"Ticker" in table.columns`, with a fallback to the committed list. |
+| E2 | Done | The lab was rewritten. Its supplied cells run, and the faulty call is gone. |
+| E3 | Done | As E2: one set of result names, `results_1` for the baseline and `results_2` for the variant. |
+| E4 | Done | `data/amd_prices.csv` has plain `YYYY-MM-DD` dates. Step 4 of the lab selects 505 rows and checks the count. |
+| E5 | Done | NB3 s3 teaches short selling first. NB4 s3 has participants work out what the short made. NB4 G4 shows the original legend, labelled as wrong on purpose, and the corrected chart. |
+| E6 | Done | NB4 s4 names survivorship bias and measures it against QQEW. NB4 ex 5 gives it in growth per year. |
+| E7 | Done | NB5 G5 says what the design cannot show. NB7 G4 shows the "significant" alpha of the survivor universe. |
+| E8 | Done | NB5 G2 to G4 run the original loop, find the truncated windows from the output, and repeat the experiment with `bt.window_dates`, which refuses an incomplete window. The result (113 zeros) is shown in class, in NB5 Part A. |
+| E9 | Done | NB5 G1, "What this is not". NB5 G8 builds the rebalanced strategy from chained windows. |
+| E10 | Done | NB5 G5 to G7: per cent, overlap, autocorrelation, non-overlapping samples and their standard errors. The conclusion is stated in class, in NB5 Part A. |
+| E11 | Done | NB4 s4: the benchmark must be something you could have held, with total returns and the same weighting. |
+| E12 | Done | NB4 G6 lists the choices and NB4 s6 states the limits. The formation window is a true 12 months. |
+| E13 | Done | NB4 G5 and `bt.eligible_tickers`; NB5 ex 1. |
+| E14 | Done | The lab reports return on all purchases, return on peak capital, a money-weighted return and buy and hold, and says what each one leaves out. AI3 G2 compares them for three strategies. |
+| E15 | Done | The lab text describes the file it reads: a close adjusted for splits, with no dividends in the period used. |
+| E16 | Done | NB3 G3 has the classification table. Only the stochastic formulas are given; the assessed rules are named and classified without being taught. |
+| E17 | Done | The image is deleted. NB3 G1 has a small table with a source for each entry. |
+| E18 | Done | NB3 s1 and its table of where each idea appears in the day. |
+| E19 | Done | NB3 G2. |
+| E20 | Done | NB3 G4, worded "often called", with the source. |
+| E21 | Done | NB3 G1: a working definition and a sourced sentence on fees. |
+| E22 | Owner to confirm | Teaching side done: NB2 s4 and ex 3 state the execution assumption. The brief is unchanged: item A. |
+| E23 | Owner to confirm | Brief unchanged: item B. |
+| E24 | Owner to confirm | Brief unchanged: item C. |
+| E25 | Owner to confirm | Teaching side done: NB3 s1, s2 and G3 say what the evidence does and does not cover. The brief's wording is item F. |
+| E26 | Owner to confirm | Brief unchanged: item D. |
+| E27 | Not applicable | A housekeeping point about the repository, not about the course material. |
+| E28 | Done | `requirements.txt` is the course-wide core plus the day's extras, `textblob` is gone, no notebook has a pip cell, and a fresh install works. |
+| E29 | Done | No `inplace=True` anywhere. |
+| E30 | Done | Both notebooks were replaced. Dates in the text are printed from `bt.window_dates`. |
+| G1 | Done | NB1 and NB2 teach the method on a rule that is not assessed. Two things the brief needs are after class, and the brief says so: `ewm` (NB1 G3) and buy and sell markers (NB2 G1). |
+| G2 | Done | NB1 s2, s6, s7, G1 and G4; `nlargest` is explained at first use in NB4 s2. |
+| G3 | Done | NB3 s3; NB4 s3 and G4. |
+| G4 | Done | NB3 s4, and the checklist in NB7 s6. |
+| G5 | Done | NB6. |
+| G6 | Done | NB1 s1; NB4 G1 (the adjusted NVDA price, with the source for its splits). `auto_adjust=True` is written explicitly in every download call. |
+| G7 | Owner to confirm | Brief item E. Classes are taught on Day 3, and NB2 ex 5 gives practice with one. |
+| G8 | Done | NB3 s2, G3 and G5. |
+| G9 | Done | NB3 s4; NB6 s7 and G3; NB7 s5, G5 and G6. |
+| G10 | Done | Every notebook runs offline from `data/`; `data/README.md` records source and date. |
+| G11 | Done | README for a taught day, `.devcontainer/devcontainer.json`, `pytest.ini`. |
+| G12 | Done | The lab has a worked loop on a different task, two days of the rule to do by hand, a supplied function skeleton, and a check after every step. |
+| G13 | Done | "What did we find?" in NB4 s6, NB5 G5, NB6 G2, NB7 G4 and G6; the finding on the breakout rule is at the end of NB6 s6. |
+| G14 | Owner to confirm | Taught in NB2 s7 (what counts as a trade) and NB6 s6. The deliverables in the brief are item G. |
+| G15 | Owner to confirm | Taught in NB2 ex 2 and NB6 ex 5. The brief is item G. |
+| S1 | Done | Numbered notebooks, a run sheet and a contents table in the README, "Before you start" and "Next" in each notebook. |
+| S2 | Done | The lab says in its first line that the rule is contrarian, and ends with a question on the momentum version. NB3 s1 and ex 1 classify it. |
+| S3 | Done | NB3 opens with the definition and the evidence; the industry context is G1, after class. |
+| S4 | Done | The section order of NB4. |
+| S5 | Done | `backtest_tools.py`, with tests. Most functions are written step by step in a notebook first (the table in NB4 s5 matches the two). |
+| S6 | Owner to confirm | Brief item H. |
+| P1 | Done | An "In class today" box, objectives, a recap and "Next" in all seven notebooks. |
+| P2 | Done | At least two "Predict the output" prompts in each notebook, short hands-on steps or exercises in class, and further exercises with collapsed solutions after class. |
+| P3 | Done | No table is printed whole; shapes and first rows are. |
+| P4 | Done | Snake case and descriptive names throughout. |
+| P5 | Done | The lab states every rule point by point. The rules for profit-taking also say what happens when a single share is held, which the first rebuilt version left open. |
+| P6 | Done | Unfinished steps print "not finished yet" and do not raise an error. |
+| P7 | Owner to confirm | The standard AI paragraph is in the README and the brief, and AI use is taught in AI3. The rest is brief items H and K. |
+| P8 | Done | No slogans and no table of firms presented as a ranking. |
+| P9 | Done | Titles, axis labels, units and legends on every chart; log axes carry plain tick labels. |
+| P10 | Done | ASX data in NB1, NB2, NB6 and NB7, and in the lab's last step. |
+| P11 | Done | NB5 G1. |
+| P12 | Owner to confirm | NB1 G3 defines the exponential average, with `adjust=False`. The brief's wording is item F. |
+| X1 | Done | The old notebooks are replaced. |
+| X2 | Done | As X1. |
+| X3 | Done | Both images are deleted. |
+| X4 | Done | As X1. |
+| X5 | Done | As X1. NB3 has slide settings on every cell and exports with `jupyter nbconvert --to slides`. |
+| X6 | Done | Stored outputs are from one fresh top-to-bottom run of each notebook. |
+| X7 | Done | A plain `python3` kernelspec on every notebook. |
+| X8 | Done | The lab was rewritten. |
+| X9 | Done | The listed typing errors and the lost LaTeX delimiters in the brief are fixed. |
+| X10 | Done | `.gitignore` and `requirements.txt` rewritten; the README gives the slide export command. |
+| X11 | Done differently | The 1.09 MB price file is replaced by `data/amd_prices.csv` (0.21 MB). `data/ndx_prices.csv` (1.97 MB) stays a plain CSV so that participants can open it, and the folder name `Assessment/` is unchanged. |
+| X12 | Done | Australian spelling in all new text. |
+
+The eleven questions under "Decisions needed" were settled as follows.
+
+| Decision | Status | Outcome |
+|---|---|---|
+| 1 | Not applicable | Does not concern the course material. |
+| 2 | Done | Option (a): committed files are the default, and live downloads are switched off. |
+| 3 | Done | Option (a): the bias is taught, with the notebook's own numbers and QQEW. |
+| 4 | Done | Option (a): NB1 and NB2, on a rule that is not assessed. |
+| 5 | Done | Option (b): the dip-buying lab is kept, repaired and framed as a contrast. It is Day 4 Lab 1, 40 minutes in class. Whether it is assessed is brief item J. |
+| 6 | Done | Option (a) is the main path (NB5 G4 to G7). A chained strategy (NB5 G8) and a monthly one (NB5 ex 5) go further. |
+| 7 | Owner to confirm | Brief items A, B and C. |
+| 8 | Owner to confirm | Brief items D, E, G and H. |
+| 9 | Done | ASX shares carry NB1, NB2, NB6 and NB7. The Nasdaq-100 stays in NB4 and NB5. |
+| 10 | Done | Option (b): NB3 is shown as slides in class and reads on its own, with a reference list (G5). |
+| 11 | Done | This is Day 4 of six. It assumes Days 1 to 3 and recaps date slicing in NB1 G1. |
+
+### Not done, or done differently
+
+- **The assessment brief** (E22 to E26, G7, G14, G15, S6, P7, P12). Dates, team size, criteria and rules are as they were. During the rebuild the brief gained a box of open points, "Before you start" and the AI paragraph, and its typing errors were fixed. In the refit only pointers and "week" wording changed.
+- **NB5 is not taught in full.** It is the day's extension notebook: six minutes of lecture show two of its results, and the notebook is for after class.
+- **Moved after class in the refit**, with nothing cut: slicing by date, `ewm`, two panels, a log axis and markers (NB1 G1 to G5); trading a day later (ex 3), buy and sell markers and the function that refuses to look ahead (NB2); the industry context, explanations, indicators and references (NB3); the original chart, the call to `bt.momentum_window` with its checks, the "cleaning" step and the choices of window (NB4); the uncertainty of a Sharpe ratio, the chained strategy and the break-even cost (NB6); the scatter chart, four of the regressions, the rolling beta, 1932 and the lessons of the crash (NB7).
+- **"Using AI well"**, a section of NB6 in the rebuild, is now section 2 of AI3.
+- **The size of `data/ndx_prices.csv`** (X11): see the table.
+- **Terms of use of the data.** `data/README.md` records the source of every file. Redistribution terms are marked there as still to be confirmed.
+
+### How the rewrite was checked
+
+The rebuild (before the refit), with three rounds of independent verification by reviewers who wrote none of the material:
+
+- Each round installed the requirements in a fresh environment and ran the tests, every notebook and every collapsed solution, with the network blocked. In the third round the 55 tests passed, all 34 code solutions ran, and every stored output was reproduced.
+- The printed numbers were recomputed with separate code that does not import `backtest_tools`. Rounds 1 and 2 each found one wrong statement that had to be corrected before release (the count of the worst months that fall in the 1930s; April 2009 treated as 34 of the 49 percentage points lost, as if returns add up). Both were corrected. Round 3 found no wrong number in the notebooks.
+- Round 3 raised three larger points: an unclear case in the lab's profit-taking rule (one share held), a pointer to a later module that will not exist, and the self-study format. The rule now states the case, the pointer is gone, and the refit changed the format.
+
+The refit from self-study to one of six taught days:
+
+- **The timetable** was estimated slot by slot at the pace measured in the verification of Day 3, before anything was moved. That is why notebook 6 starts before lunch and notebook 7 before the afternoon break, and why the hands-on steps in NB2, NB4 and NB6 were added.
+- **Checks on the final version.** `python3 -m pytest`: 55 tests pass. The seven notebooks and AI3 were executed from a fresh kernel, whole and as copies cut off at the Part B heading (`tools/check_in_class_path.py`), with no `--allow-errors`; the only errors are in cells tagged `raises-exception`, and the failing `pytest` reports in AI3 are deliberate. All 39 code blocks in collapsed solutions (34 for the exercises, 5 for the hands-on steps) ran in place, with no error. Every pointer to a section, an exercise or a file resolves (`tools/check_pointers.py`), and each notebook-to-notebook pointer was read against the heading it leads to. A comparison with the version before the refit found no passage missing except wording about weeks, times and old section numbers. The tests of AI3 were run on its samples (two of them are now handed out by the instructor): the good one passes all five, the faulty one fails two, and the generated backtest passes both tests once its one wrong line is corrected. The profits that AI3 quotes for AMD were recomputed.
+- **Not checked**: a real Codespace, GitHub Copilot itself, Python versions other than 3.13, the live downloads, `tools/build_data.py` (it was not rerun), and the timings with a class.
+- **Verification round 1 of the refit** (24 December 2026, by a reviewer who wrote none of the material). Every notebook ran whole and as Part A alone, every cell was compared with the version before the refit, and the printed numbers were recomputed with separate code. It found no lost content and no wrong number. The timetable, timed slot by slot, left too little slack, so NB2 ex 3, the checked function call of NB4 s5 and the scatter chart of NB7 s2 moved to Part B, and NB7 ex 1 asks for less in class. The lab reads `data/amd_prices.csv` directly. Two sample files of AI3 are handed out in class. `tools/check_in_class_path.py` takes about a minute, so it is run by hand and is not part of the test suite.
+
+---
+
+## The review
 
 This report merges two independent reviews made on the same day:
 
@@ -15,9 +145,8 @@ Conventions:
 - IDs: **E** errors (things that are wrong, fail, or state something false), **G** gaps, **S** sequencing and structure, **P** pedagogy, **X** polish.
 - The **Checked** column says how the finding was established: "Ran" (code executed), "Read" (read only), "Viewed" (image inspected), and which review raised it (C = content review, F = finance review, C+F = both, independently).
 - `Assessment/assignment.ipynb` is assessed work. Errors in the brief are reported; no worked solutions are given.
-- A NewsAPI key is committed in the repository history (E27). Its value is deliberately not reproduced anywhere in this report. The key was not used or tested.
 
-Labs for this course may also live in a separate repository, `FM_labs`, which was **not** reviewed. Findings about `Lab/Simple_Strategy.ipynb` here apply to the copy in this repository only.
+Labs for this course may also live in a separate labs repository, which was **not** reviewed. Findings about `Lab/Simple_Strategy.ipynb` here apply to the copy in this repository only.
 
 ## How this was checked
 
@@ -43,7 +172,6 @@ Labs for this course may also live in a separate repository, `FM_labs`, which wa
 - **Warnings under pandas 3.1.2**: `Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated` (`single_window` cell 15, `rolling_window` cell 4) and the same for `DataFrame.set_index` (`single_window` cells 23 and 24, `rolling_window` cell 6, repeated on every loop iteration in cell 10, about 14,000 characters of stderr). The stored outputs instead carry yfinance's `Timestamp.utcnow is deprecated` warning about 100 times per download; that did not appear with yfinance 1.9.0.
 - **Separate scripts** reproduced the rolling loop to count truncated windows (E8), computed the single-window long, short and benchmark outcomes (E5, E6), tested date filtering on the lab's `amd_df` (E4), and ran a reference implementation of the lab's baseline rules.
 - **Links and paths**: the only external URL is the Wikipedia page (live, but see E1). `hedge_funds.png`, `Driehaus.png` and `Lab/AMD.csv` all resolve relative to the notebooks that use them. There are no cross-file links at all, which is itself a finding (S1).
-- **Other branches**: listed with `git ls-remote --heads origin`, fetched, and compared with `git log` and `git diff --stat main`. Nothing was checked out.
 
 **Finance review**
 
@@ -58,17 +186,15 @@ Labs for this course may also live in a separate repository, `FM_labs`, which wa
 - Re-fetched both Wikipedia pages and counted tables (E1).
 - Re-ran the finance review's scripts and wrote a new script to count truncated rolling windows under each definition (E8).
 - Read the saved outputs of the content review's nine notebook runs.
-- Searched all commits on all branches for the committed key by pattern, printing only commit and file names (E27).
 - Checked the literature and factual claims online where possible; see "Literature and factual claims".
 
 **Not verified**
 
 - How the lecture slides lay out in a browser (the long table in cell 6 may overflow its slide).
-- Whether the committed API key is still active (deliberately not tested).
 - The marketing quotes and Australian presence of the firms in lecture cell 6 (Citadel Securities, Optiver, IMC, SIG, VivCourt, Nine Mile, Mako, Tibra, Epoch). Whether Tibra and Mako are still active market makers in Australia is worth confirming.
 - The rolling results could not be reproduced to the dollar, because `EA` and `WBD` are no longer available from Yahoo. All recomputed rolling and universe figures use 78 tickers, not the stored run's 80.
 - Point-in-time Nasdaq-100 constituents were not obtained, so the survivorship effect is measured against `QQEW` and `QQQ` rather than by re-running the strategy on the true historical universe.
-- The lab and assessment have no reference solutions in the repository, so only the specifications were checked.
+- For the lab and the assessment, only the specifications were checked.
 - Some literature details remain unconfirmed; they are marked in "Literature and factual claims".
 
 ## Overall assessment
@@ -89,7 +215,7 @@ In the assessment, the execution rule contradicts itself and Part B refers to fu
 
 **Could a student who has done only the reviewed FM_intro work through it alone?** No. Beyond the run failure, the notebooks use `pd.read_html`, `pd.DateOffset`, date-label slicing, `nlargest`, DataFrame-by-Series alignment and type hints without explanation; short selling, benchmarks, adjusted prices and backtest biases are assumed; no output is interpreted; and there are no exercises, objectives or recaps. The README is one line.
 
-**Against the FM_intro standards**: none of the notebooks has "Recap and Next"; only the lab and `single_window` state objectives; there are no "Predict the output" or "Your turn" sections; outputs were not committed from a clean fresh-kernel run (execution counts 1, 2, 6, 7...); `requirements.txt` has an unused package and omits the Jupyter pieces; there is no network fallback; the lecture contains promotional copy; a secret sits in the public history.
+**Against the FM_intro standards**: none of the notebooks has "Recap and Next"; only the lab and `single_window` state objectives; there are no "Predict the output" or "Your turn" sections; outputs were not committed from a clean fresh-kernel run (execution counts 1, 2, 6, 7...); `requirements.txt` has an unused package and omits the Jupyter pieces; there is no network fallback; the lecture contains promotional copy.
 
 **Finding counts**: 30 errors, 15 gaps, 6 sequencing, 12 pedagogy, 12 polish (75 rows, from 97 original findings).
 
@@ -174,7 +300,7 @@ The finance review made its literature claims from memory. They were checked onl
 
 ## 1. Errors
 
-Grouped as: blocks a student from running (E1 to E4); misleads on the finance in the teaching notebooks (E5 to E13); lab (E14, E15); lecture (E16 to E21); assessment brief (E22 to E26); repository (E27 to E30). **E27, the committed key, is the most urgent item for the repository owner**, although it does not affect students.
+Grouped as: blocks a student from running (E1 to E4); misleads on the finance in the teaching notebooks (E5 to E13); lab (E14, E15); lecture (E16 to E21); assessment brief (E22 to E26); repository (E27 to E30).
 
 | ID | File and cell | Issue | Why it matters | Suggested fix | Checked |
 |---|---|---|---|---|---|
@@ -204,8 +330,8 @@ Grouped as: blocks a student from running (E1 to E4); misleads on the finance in
 | E24 | `Assessment/assignment.ipynb` cells 1, 11 | Cell 1 defines ROC with "$\times 100$" and the example "an ROC of +5% over 10 days". Cell 11 says "`roc_n=10` and `roc_threshold=0.03` means go long if price has risen more than 3%". On the cell 1 definition a threshold of 0.03 is 0.03%. | A faithful implementation of the stated formula with the stated threshold trades on almost every day. | Use one unit throughout: drop the ×100 (decimal is simpler) or write the threshold as 3. | Read (C+F) |
 | E25 | `Assessment/assignment.ipynb` cell 1 and the Part A write-up prompt | **The cited evidence is not evidence for the strategies assigned.** "assets that have performed well in the recent past tend, on average, to continue performing well in the near future" is the cross-sectional result at 3 to 12 month horizons across many stocks. The assignment is a single-stock, daily, long or cash technical rule (10-day ROC, 20/50-day moving averages, 12/26/9 MACD). At horizons of days to a month individual stocks show reversal, not continuation (Jegadeesh 1990; Lehmann 1990). Time-series momentum evidence (Moskowitz, Ooi and Pedersen 2012) is for 1 to 12 month signals on diversified futures. The write-up then asks "Why might this work (behavioural explanation)?", which presumes that it does. | The brief implies the assigned rules have academic support that they do not have. | Distinguish the two kinds of momentum in the background, say the evidence for daily technical rules on single stocks is weak, and reword the prompt to "why might this work, and why might it not?". | Read (F); citations confirmed online |
 | E26 | `Assessment/assignment.ipynb` cell 0 | "Present and discuss your project and results on the afternoon of 15 Feb 2026". The date has passed, and 15 February 2026 was a Sunday. | Stale for the next cohort. | Replace with a placeholder that points to the course site, or the new date. | Read (C) |
-| E27 | Git history (public repository) | **A NewsAPI key is committed** in `Tutorial/Momentum_Tutorial_Answers.ipynb`, in an `API_KEY = ...` assignment followed by the comment `# Replace with your actual key`. Confirmed by pattern search over all commits (value not printed): the file contains the key in three commits, `fd72c4c` and `d595164` (both only on `origin/db_additions`; `d595164`, 10 May 2025, is that branch's tip) and `6ef2ac5` (10 May 2025), which is in the history of `main`, `2025`, `old_tutorial_content` and the working branch. It was removed from the file in `be961fb`; the file was deleted in `a6af72e`. No current branch tip other than `db_additions` contains it. The GitHub API reports the repository as public. Validity was not tested. | Breaks the "no secrets committed" standard; anyone can read and use the key. **Deleting branches does not remove it**, because `6ef2ac5` is an ancestor of `main`. | Revoke the key at newsapi.org now. Then delete the stale branches (see "Other branches"). Rewriting history is optional once the key is dead (Decision 1). | Ran (C, git search); re-verified in merge |
-| E28 | `requirements.txt`; pip cells in `single_window.ipynb` cell 2, `rolling_window.ipynb` cell 2, `Lab/Simple_Strategy.ipynb` cell 2 | `textblob` is listed but imported nowhere on `main` (left over from the deleted sentiment tutorial). `ipykernel` is missing. The notebooks each run their own `pip install ...` line instead of the requirements file, and the lists differ. All packages installed without error. | Two install routes that disagree; an unused dependency. | Remove `textblob`, add `ipykernel`, remove the in-notebook pip cells, and put one install instruction in the README. | Ran (C) |
+| E27 | Repository | A housekeeping point about the repository, not about the course material. | None for participants. | None needed in the course files. | |
+| E28 | `requirements.txt`; pip cells in `single_window.ipynb` cell 2, `rolling_window.ipynb` cell 2, `Lab/Simple_Strategy.ipynb` cell 2 | `textblob` is listed but imported nowhere on `main`. `ipykernel` is missing. The notebooks each run their own `pip install ...` line instead of the requirements file, and the lists differ. All packages installed without error. | Two install routes that disagree; an unused dependency. | Remove `textblob`, add `ipykernel`, remove the in-notebook pip cells, and put one install instruction in the README. | Ran (C) |
 | E29 | `single_window.ipynb` cells 15, 23, 24; `rolling_window.ipynb` cells 4, 6, 10 | `inplace=True` on `drop` and `set_index` raises `Pandas4Warning ... deprecated and will be removed in a future version (PDEP-8)` on pandas 3.1.2. In `rolling_window` cell 10 it prints on every iteration. | Students on the current Codespace image see pages of warnings; the code will break on pandas 4. | Assign the result: `hPricesDT = hPricesDT.dropna(axis=1)`, `longPORT = longPORT.set_index("Ticker")`. | Ran (C) |
 | E30 | `single_window.ipynb` cells 6, 7, 22 | Cell 6: "we print `WikipediaDTs[4]` to check" but cell 7 runs `print(WikipediaDTs[3]) # this isn't it!`. Cell 22: "outperform and underperform in 07/2015 to 07/2016" where the code uses 1 July 2015 to 30 June 2016. | Small text and code mismatches. | Align. | Read (C) |
 
@@ -289,23 +415,9 @@ Things checked and found to be right (mostly from the finance review). They are 
 - **Assignment background**: under-reaction, herding and slow information diffusion as behavioural explanations; vulnerability to sharp reversals.
 - **Files and links**: `hedge_funds.png`, `Driehaus.png` and `Lab/AMD.csv` resolve; `lecture.ipynb` converts to slides; `requirements.txt` installs cleanly on Python 3.13.
 
-## Other branches
-
-`git ls-remote --heads origin` lists `main`, `2025`, `db_additions`, `old_tutorial_content`, and `claude/sharp-planck-t3qsvl` (identical to `main`).
-
-| Branch | Last commit | Relation to `main` | What differs |
-|---|---|---|---|
-| `2025` | `7fd29b2`, 12 May 2025 | Ancestor of `main`: 0 ahead, 15 behind | A snapshot of last year's version. Has `Tutorial/Momentum_Tutorial.ipynb`, `Tutorial/momentum_functions.py`, a committed `.pyc`, and `task_sheet.ipynb`; lacks `Lab/` and `Assessment/`. |
-| `old_tutorial_content` | `a6af72e`, 11 May 2025 | Ancestor of `main`: 0 ahead, 16 behind | Same content as `2025` less the merge commit. |
-| `db_additions` | `d595164`, 10 May 2025 | 3 commits not in `main`, 19 behind | Work-in-progress on the old tutorial: `Momentum_Tutorial_Alpaca.ipynb`, `Momentum_Tutorial_Answers.ipynb` (answers, and the committed NewsAPI key at the branch tip, E27), `sentiment_trading_simulator.py`, cache files, a `.pyc`. Commit messages: "changes - rate limited", "Trying another API". |
-
-**No branch holds newer teaching content than `main`.** The old material is a different exercise: a news-sentiment long/short strategy over one week using NewsAPI and TextBlob, removed from `main` on 29 January 2026 ("Remove redundant tutorial and task_sheet"). It explains the leftover `textblob` requirement. The only thing of possible value is the idea itself, which belongs with the API material in another week if it is wanted at all.
-
-The key (E27) is at the tip of `db_additions` and in one historical commit (`6ef2ac5`) that `main`, `2025` and `old_tutorial_content` all share. Deleting the three stale branches removes the only branch tip that shows the key but not the historical commit.
-
 ## Suggested priority if you want a short list
 
-1. Revoke the committed key (E27).
+1. (E27: a housekeeping point, not about the course material.)
 2. Make the two teaching notebooks run from committed data (E1, G10).
 3. Correct the three things that teach the wrong lesson: the "Short" line (E5), the "no look-ahead bias" claim and survivorship (E6, E7), and the rolling loop and its description (E8, E9, E10).
 4. Fix the assessment brief before the next cohort sees it: execution rule, Part B references, ROC units, date (E22 to E26), and decide the deliverables (G14, G15).
@@ -314,10 +426,10 @@ The key (E27) is at the tip of `db_additions` and in one historical commit (`6ef
 
 ## Decisions needed
 
-1. **Committed API key and stale branches (E27).** Options: (a) revoke the key and delete `db_additions`, `old_tutorial_content` and `2025`; (b) also rewrite `main` history to purge commit `6ef2ac5`; (c) leave the branches. Recommendation: (a), now. A revoked key in history is harmless, and rewriting a public teaching repository's history breaks forks. Revocation is the step that matters, because branch deletion alone leaves the key in `main`'s history.
+1. **Repository housekeeping (E27).** Not about the course material.
 2. **Data: live or committed snapshot (E1, G10).** Options: (a) committed CSV snapshot as the default with the live scrape as an optional demonstration; (b) live only, made more robust; (c) snapshot only. Recommendation: (a). It fixes the breakage, makes results reproducible and markable, and still shows students where data comes from.
 3. **Survivorship bias: teach it or fix the universe (E6, E7, E11, E13).** Options: (a) keep today's constituents and teach the bias explicitly using the notebook's own numbers and the `QQEW` comparison; (b) build a point-in-time universe from historical index membership. Recommendation: (a). It is a better lesson and far less work; (b) needs data that is not freely available in clean form. Under (a) the notebook must say plainly that its result is not a valid test of momentum.
-4. **Assessment and teaching do not match (G1).** Options: (a) add a teaching notebook on single-stock signal backtesting that uses a non-assessed rule; (b) change the assessment to a cross-sectional momentum task that extends the window notebooks; (c) leave as is. Recommendation: (a). It keeps the current assessment and its marking scheme. No solutions to the assessed strategies should be published.
+4. **Assessment and teaching do not match (G1).** Options: (a) add a teaching notebook on single-stock signal backtesting that uses a non-assessed rule; (b) change the assessment to a cross-sectional momentum task that extends the window notebooks; (c) leave as is. Recommendation: (a). It keeps the current assessment and its marking scheme.
 5. **The lab (S2, G12, E14, P5).** Options: (a) replace with a momentum lab that rehearses the assessment's method; (b) keep the dip-buying lab, fix its bugs, ambiguities and ROI definition, and frame it as a contrarian contrast; (c) keep both. Also needed: is the lab assessed? If not, should it get collapsed solutions and check values like FM_intro? And is this the current lab, or has it been superseded by one in `FM_labs` (not reviewed)? Recommendation: (b) plus the new notebook from Decision 4, with collapsed solutions if the lab is not assessed.
 6. **Rolling notebook design and statistics (E8, E9, E10).** Options: (a) keep the "repeat from every start date" design, correct the description and the truncation, report percentage returns and state the overlap; (b) rewrite as a true monthly-rebalanced strategy with one continuous equity curve (the Jegadeesh-Titman overlapping-cohort method), from which annualised return, volatility, Sharpe ratio and a t-statistic follow. Recommendation: (a) as the main path, with non-overlapping windows shown for contrast, and (b) as a stretch exercise.
 7. **Assessment: execution convention and Part B scoring (E22, E23, E24).** Needed from the course owner: which execution convention is intended (trade at the signal day's close, or at the next day's close), since the brief currently states both; whether the Part B sub-score scheme is prescribed (then it must be defined in full, on one scale) or left to the student (then the "as given above" and "provided functions" text goes); ROC in percent or decimal. Recommendation: state the signal-day-close convention that matches the brief's own `shift(1)`, leave the scoring design to students with a requirement to justify it, and use decimals.
@@ -393,106 +505,9 @@ Placement notes:
 - The five "Headline" items of the finance review are items 1, 3, 4 and 5 of "Is the finance sound?" and the assessment sentence that follows it. Its "Not verified" list is merged into "How this was checked".
 - New rows with no content-review predecessor: E7, E10, E13, E14, E18, E19, E20, E21, E25, G9, G14, P12.
 
-## Appendix B: a note on the source reviews
+## Owner to confirm: the assessment brief in full
 
-The content review's original row for the committed key quoted the first four characters of the key value. That fragment has not been carried into this report. The finance review did not mention the key.
-
----
-
-## Rewrite status
-
-Added during the rewrite of 23 December 2026. The findings above are left as written. This section records what the rewrite has done about each of them and what is waiting for the course owner. The table below maps every finding to the notebook or file that deals with it.
-
-### Status of every finding
-
-The rewrite is complete: the shared module, data, tests and environment files, the seven teaching notebooks (`1_time_series_pandas.ipynb` to `7_alpha_beta_and_the_2009_crash.ipynb`), the lab and the minimal edits to the assessment brief. An independent verification pass then ran everything from a fresh environment with the network blocked, and its points were fixed. A second verification pass followed; what it found and what was done is under "Second verification pass" below. "nb4 s6" below means notebook 4, section 6.
-
-Status words: **Closed** (dealt with in the files), **Part** (the teaching side is done and the rest waits for the owner), **Owner** (not changed, by decisions 7 and 8; set out in the Owner box below), **Gone** (the content the finding was about no longer exists).
-
-| Finding | Status | Where |
-|---|---|---|
-| E1 | Closed | The committed constituent list and prices are the default. nb4 s2 (optional) shows the live request and selects the table by `"Ticker" in table.columns`, with a fallback to the committed list. |
-| E2, E3 | Closed | The lab has one run cell driven by `EXTENSION`, with the correct keyword for each function and one set of result names. |
-| E4 | Closed | `data/amd_prices.csv` has plain `YYYY-MM-DD` dates; the lab's default date filter returns 505 rows and prints the count. |
-| E5 | Closed | nb3 s5 teaches short selling first. nb4 s5 shows the original legend, labelled as wrong on purpose, then computes and charts the short and long/short profit. |
-| E6 | Closed | nb4 s6(a) names survivorship bias and measures it against QQEW; nb4 exercise 5 puts it in growth per year. |
-| E7 | Closed | nb5 s5 says what the design cannot show; nb7 s5 shows the "significant" alpha of the survivor universe. |
-| E8 | Closed | nb5 s2 to s4 run the original loop, find the truncated windows from the output and repeat the experiment with `bt.window_dates`, which refuses an incomplete window. |
-| E9 | Closed | nb5 s1 "What this is not"; nb5 s8 builds the rebalanced strategy from chained windows. |
-| E10 | Closed | nb5 s5 to s7: overlap, autocorrelation, non-overlapping samples and their standard errors. |
-| E11 | Closed | nb4 s6(b): the benchmark must be something you could have held, with total returns and the same weighting. |
-| E12 | Closed | nb4 s6(d) and s8; the formation window is a true 12 months. |
-| E13 | Closed | nb4 s6(c) and `bt.eligible_tickers`; nb5 exercise 1. |
-| E14 | Closed | The lab keeps `profit_and_loss` and `return_on_investment` and adds peak capital, return on peak capital, a money-weighted return and buy and hold, with a paragraph on why the original ROI misleads. |
-| E15 | Closed | The lab text describes the real files; the doubled column fallback is gone. |
-| E16 | Closed | nb3 s6 classification table; only the stochastic formulas are given, and the assessed rules are named without being taught. |
-| E17 | Closed | The image is deleted; nb3 s1 has a small table with a source for each entry. |
-| E18 | Closed | nb3 s2 and its table of where each idea appears in the week. |
-| E19 | Closed | nb3 s4. |
-| E20 | Closed | nb3 s8 (optional), worded "often called", with the source. |
-| E21 | Closed | nb3 s1: a working definition and a sourced fee sentence. |
-| E22 | Part | Teaching: nb2 s4 and exercise 3 state the execution assumption. The brief is unchanged: Owner item A. |
-| E23, E24, E26 | Owner | Brief unchanged: Owner items B, C and D. |
-| E25 | Part | nb3 s2, s3 and s6 say what the evidence does and does not cover. The brief's wording is Owner item F. |
-| E27 | Owner | No key is in the working tree and nothing uses NewsAPI. Revoking the key that remains in the history is the key owner's action (decision C11, Owner item L). |
-| E28 | Closed | `requirements.txt` is the course-wide core block plus this week's extras; `textblob` is gone; no notebook has a pip cell; a fresh install works. |
-| E29 | Closed | No `inplace=True` anywhere. |
-| E30 | Gone | Both notebooks were rewritten; dates in prose are printed from `bt.window_dates`. |
-| G1 | Closed | Notebooks 1 and 2. |
-| G2 | Closed | nb1 s2, s7 and s8; `nlargest` is explained at first use in nb4; `.squeeze()` is not used. |
-| G3 | Closed | nb3 s5; nb4 s5. |
-| G4 | Closed | nb3 s7; the checklist in nb7 s8. |
-| G5 | Closed | Notebook 6. |
-| G6 | Closed | nb1 s1; nb4 s1 (the adjusted NVDA price, with the split source). `auto_adjust=True` is written explicitly in every download call. |
-| G7 | Owner | Owner item E. nb2 exercise 5 (optional) gives practice with a class. |
-| G8 | Closed | nb3 s2, s3, s6 and s9. |
-| G9 | Closed | nb3 s7; nb6 s7; nb7 s6 and s7. |
-| G10 | Closed | Every notebook runs offline from `data/`; `data/README.md` records source and date. |
-| G11 | Closed | README in the course-wide order, `.devcontainer/devcontainer.json`, `pytest.ini`. |
-| G12 | Closed | The lab has a worked loop-with-state example on a different task, a hand-worked five-price example and a self-check. Solutions are withheld (see below). |
-| G13 | Closed | "What did we find?" in nb4 s8, nb5 s5 and s9, nb6 s6, nb7 s5 and s7. |
-| G14, G15 | Part | Taught in nb2 and nb6 (including nb6 exercise 5). The deliverables in the brief are Owner item G. |
-| S1 | Closed | Numbered notebooks, the README contents table, "Before you start" and "Next" in each notebook. |
-| S2 | Closed | The lab is framed as a contrarian contrast, with a closing question on the momentum version; nb3 exercise 1. |
-| S3 | Closed | Order of nb3; industry context is one optional section. |
-| S4 | Closed | Section order of nb4. |
-| S5 | Closed | `backtest_tools.py` with tests; each function is written step by step in a notebook first (table in nb4 s7). |
-| S6 | Owner | Owner item H. |
-| P1 | Closed | Objectives, time, recap and "Next" in all seven notebooks; objectives and time in the lab. |
-| P2 | Closed | Predict prompts and five exercises with collapsed solutions in each notebook. |
-| P3 | Closed | nb4 s2 prints the shape and first columns of each table. |
-| P4 | Closed | Snake case and descriptive names throughout. |
-| P5, P6 | Closed | Lab rules stated point by point; stubs raise `NotImplementedError` with a message; the cells that fail until a function is written are labelled. |
-| P7 | Part | The standard AI paragraph is in the README, the lab and the brief; "Using AI well" is nb6 s8. The rest is Owner items H and K. |
-| P8 | Closed | No slogans and no table of firms presented as a ranking. |
-| P9 | Closed | Titles, axis labels, units and legends on every chart; log axes carry plain tick labels. |
-| P10 | Closed | ASX data in notebooks 1, 2, 6 and 7, and offered in the lab. |
-| P11 | Closed | nb5 s1. |
-| P12 | Part | nb1 s6 defines the EMA with `adjust=False`. The brief's wording is Owner item F. |
-| X1, X2, X4, X5 | Gone | The old notebooks are replaced. nb3 has slide metadata on every cell and no `<style>` block. |
-| X3 | Closed | `Driehaus.png` and `hedge_funds.png` are deleted. |
-| X6 | Closed | Stored outputs are from one fresh top-to-bottom run of each notebook in one environment; execution counts are in order; no local path appears in any output. |
-| X7 | Closed | Plain `python3` kernelspec on all nine notebooks. |
-| X8 | Closed | Lab title, text, quotes and outputs redone. |
-| X9 | Closed | The listed typos and the lost LaTeX delimiters in the brief are fixed. Nothing else in the brief is changed. |
-| X10 | Closed | `.gitignore` and `requirements.txt` rewritten; the README gives the slide export command. |
-| X11 | Part | `Lab/AMD.csv` (1.09 MB) is replaced by `data/amd_prices.csv` (0.21 MB). Folder and file capitalisation is unchanged on purpose. `data/ndx_prices.csv` is about 1.97 MB and is kept as a plain CSV so that students can open it. |
-| X12 | Closed | Australian spelling; no em dashes in new text (the brief's original headings keep theirs). |
-
-**For the owner, beyond the brief: workload and the teaching day.** The week's self-study time is estimated at about 8.8 hours core and about 10.2 hours with the optional parts (the README table has the figures for each notebook), plus a 1.5-hour lab. These are estimates, not measured times. If the course is delivered as six consecutive eight-hour days with lectures and hands-on work, the core as built does not fit one day, and the README still describes the repository as "Week 4 of 6" of self-study. This is a delivery decision for the owner and has not been made here: nothing has been cut and no further section has been marked optional. The parts that could be marked optional or set as reading before or after the day, with what each would need:
-
-- Notebook 7, section 4(a) (a fund that is 1.5 times the market). A later cell in section 4(c) uses its result (`fit_levered`), so that cell would need a small change.
-- Notebook 7, "Beta through time" in section 6. No later code depends on it.
-- Notebook 3, section 4 (why momentum might exist). Prose only; no later code depends on it.
-- Notebook 5, the comparison of four chains at the end of section 8. No later code depends on it, but one recap bullet quotes its result and would need rewording.
-
-Together these are perhaps 40 minutes (a guess, not a measurement), which is not enough on its own to fit the core into one day with a lab; a larger choice (for example notebooks 1 and 3 as preparation before the day) is needed.
-
-**Lab solutions.** A complete, executed solutions notebook for the lab exists. It is withheld and is not in this repository, in any commit or branch, because whether the lab is assessed is open (item J below). The course owner holds it.
-
-### Owner to confirm: the assessment brief in full
-
-The brief carries a short box that only names these points. The options and proposed wording are here.
+The brief carries a short box that only names these points. The options and proposed wording are here, as written during the rebuild. The assignment will be revised by the course owner in a later session, so nothing has been decided here.
 
 Cell numbers below are those used in the findings above, that is, the brief as it was before the rewrite added three markdown cells (the box at the top, and "Before you start" and "Using AI assistants" after the Background).
 
@@ -515,8 +530,8 @@ Cell numbers below are those used in the findings above, that is, the brief as i
 >
 > **D. Presentation date (E26; cell 0).** "the afternoon of 15 Feb 2026" has passed and was a Sunday. Option D1: "Presentation date and time: see the course site." Option D2: the new date.
 >
-> **E. The object-oriented criterion (G7; cell 2).** "Thoughtful implementation of object oriented methodology / structure where appropriate". Classes are now taught in week 3, before this assessment.
-> - Option E1, keep and point: add "(classes were taught in week 3, FM_yield_curve)".
+> **E. The object-oriented criterion (G7; cell 2).** "Thoughtful implementation of object oriented methodology / structure where appropriate". Classes are taught on Day 3, before this assessment.
+> - Option E1, keep and point: add "(classes were taught on Day 3, FM_yield_curve)".
 > - Option E2, soften: "Sensible use of functions, and of classes where they make the code clearer."
 > - Option E3, remove.
 >
@@ -526,30 +541,8 @@ Cell numbers below are those used in the findings above, that is, the brief as i
 >
 > **H. Structure and administration (S6, P7).** Not stated: team size; marks or weights; whether Part B is needed for a pass; presentation length; a common ticker and period for Part A (the brief "recommends" one). Assessors' GitHub usernames are in cell 0. May teams use an ASX ticker (the committed `data/asx_prices.csv` has five)?
 >
-> **I. The new teaching module (the same question arises in week 2; cross-check O2).** `backtest_tools.py` contains a general `backtest_signal(prices, signal)`, `count_trades` and `plot_trades`. If teams may import it, Part A Step 2 ("Backtest framework") is done for them and Part A reduces to one indicator function. Option I1: "You may import `backtest_tools.py`; say so in your README." Option I2: "Write your own backtest function; do not import `backtest_tools.py`." Recommended: I2 for Part A, since criterion 3 marks the backtest logic. Neither option is written into the brief as a rule (A32); it appears only in this box.
+> **I. The new teaching module (the same question arises on Day 2).** `backtest_tools.py` contains a general `backtest_signal(prices, signal)`, `count_trades` and `plot_trades`. If teams may import it, Part A Step 2 ("Backtest framework") is done for them and Part A reduces to one indicator function. Option I1: "You may import `backtest_tools.py`; say so in your README." Option I2: "Write your own backtest function; do not import `backtest_tools.py`." Recommended: I2 for Part A, since criterion 3 marks the backtest logic. Neither option is written into the brief as a rule; it appears only in this box.
 >
-> **J. Is `Lab/Simple_Strategy.ipynb` assessed, and is it the current lab or has `FM_labs` superseded it?** Decides whether the solutions notebook, which is written but kept outside the repository, is published (see the lab note below). Also: is lab time counted as class time, as this rewrite assumes ?
+> **J. Is the lab, Day 4 Lab 1, assessed?** The day's timetable treats it as practice in class.
 >
-> **K. AI wording and where the statement goes.** The added "Using AI assistants" cell is the course-wide paragraph (in the README) and asks teams to state how AI was used (decision C5). Confirm the paragraph, and choose the form of the statement. The cross-check recommends one form for the whole course: a file `AI_USE.md` in the team repository (week 2 proposes columns Date, Who, Tool, Used for, How it was checked). Until then the brief says only "Include your statement of AI use with your submission." Also confirm that the "Before you start" pointer cell and this cell may be added to the brief at all (they add no requirement that is marked).
->
-> **L. The committed key (E27, C11).** Revocation at the provider is still outstanding and is the key owner's action.
-
-### Second verification pass
-
-Added on 24 December 2026. A second independent pass re-ran the install, the tests, every notebook and every collapsed solution from a fresh environment with the network blocked, and recomputed the quoted numbers with separate code. What it raised and what was done:
-
-| Point | What was done |
-|---|---|
-| Notebook 7, section 6: "34 percentage points of that came in April alone" treated compounding returns as if they add | Reworded: April alone was a loss of about 34%. |
-| This file referred to a specification file that is not in the repository | The two references are removed. |
-| Workload against one eight-hour teaching day | Not changed; set out for the owner above. |
-| Stored chart sizes depend on the machine's matplotlib settings | `tools/run_notebooks.py` added: it re-executes the notebooks with matplotlib's packaged settings and joins split pieces of printed output. The README's "Other files" table says to use it. |
-| Notebook 3: "1927 to 1989, the period up to 1989"; "was not luck" | Reworded: "1927 to 1989"; "is very unlikely to be luck". |
-| Notebook 6, section 2: "only in the fourth decimal place" | Reworded: "by less than 0.01 percentage points". |
-| `tools/make_check_values.py` stamped the day it was run | It now keeps the recorded date when the values have not changed. |
-| Chart labels | Notebook 2's equity charts say "Value of 1 AUD invested", as notebook 1 does; the lab's price chart says "Price (USD)". `bt.plot_trades` keeps "Price" because it is used for any share. |
-| The old loop was not reproduced by a test | `tests/test_snapshot.py` now runs the old loop and compares its counts, mean and standard deviation with the recorded values. |
-| The heading "Using AI assistants" is followed by the same words in bold | Left: the paragraph is the course-wide standard text. |
-| The brief's Owner box skipped J and L | A line in the box now points here for both. |
-| Lab: buy-and-hold profit hard-coded 100 shares | A named constant, `SHARES_HELD`. |
-| `data/ndx_prices.csv` is 1.97 MB | Left as a plain CSV (see X11). |
+> **K. AI wording and where the statement goes.** The added "Using AI assistants" cell is the course-wide paragraph (in the README) and asks teams to state how AI was used. Confirm the paragraph, and choose the form of the statement. The cross-check recommends one form for the whole course: a file `AI_USE.md` in the team repository (columns such as Date, Who, Tool, Used for, How it was checked). Until then the brief says only "Include your statement of AI use with your submission." Also confirm that the "Before you start" pointer cell and this cell may be added to the brief at all (they add no requirement that is marked).

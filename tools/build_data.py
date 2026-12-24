@@ -1,13 +1,15 @@
-"""Build every file in data/ for week 4 (FM_momentum).
+"""Build every file in data/ for Day 4 (FM_momentum).
 
-For maintainers only. Students do not run this script: the notebooks read the
-committed files in data/. Rerunning it changes the numbers quoted in the
+For maintainers only. Participants do not run this script: the notebooks read
+the committed files in data/. Rerunning it changes the numbers quoted in the
 notebooks, so after a rebuild also run
 
     python3 tools/make_check_values.py
     python3 -m pytest
 
-and re-execute the notebooks.
+and re-execute the notebooks with
+
+    python3 tools/run_notebooks.py
 
 Run from the repository root, with network access:
 
@@ -16,7 +18,7 @@ Run from the repository root, with network access:
 What it writes (all in data/):
 
     asx_prices.csv           six ASX series from Yahoo Finance, adjusted close
-    amd_prices.csv           AMD close, derived from the old Lab/AMD.csv
+    amd_prices.csv           AMD close, kept as committed (see build_amd)
     ndx_constituents.csv     the December 2025 Nasdaq-100 list (a literal below)
     ndx_prices.csv           adjusted close for those tickers, July 2010 to June 2021
     ndx_benchmarks.csv       QQQ, QQEW and ^NDX over the same dates
@@ -83,12 +85,12 @@ PAUSE_BETWEEN_BATCHES = 10      # seconds
 MAX_ATTEMPTS = 5
 FIRST_RETRY_PAUSE = 30          # seconds; doubles after each failed attempt
 
-# Agreement check with week 5 (FM_portfolio_optimisation), whose file uses
+# Agreement check with Day 5 (FM_portfolio_optimisation), whose file uses
 # ASX codes without the ".AX" suffix.
-WEEK5_COLUMNS = {"BHP.AX": "BHP", "CBA.AX": "CBA", "CSL.AX": "CSL",
+DAY5_COLUMNS = {"BHP.AX": "BHP", "CBA.AX": "CBA", "CSL.AX": "CSL",
                  "WES.AX": "WES", "WOW.AX": "WOW"}
-WEEK5_START, WEEK5_END = "2015-12-31", "2025-12-31"
-WEEK5_TOLERANCE = 1e-4
+DAY5_START, DAY5_END = "2015-12-31", "2025-12-31"
+DAY5_TOLERANCE = 1e-4
 
 
 # ---------------------------------------------------------------------------
@@ -213,20 +215,20 @@ def compare_with_cache(fresh, cache_path):
     }
 
 
-def check_against_week5(asx, week5_path):
-    """Compare the shared ASX columns with week 5's snapshot.
+def check_against_day5(asx, day5_path):
+    """Compare the shared ASX columns with Day 5's snapshot.
 
     Yahoo's adjusted prices change with every dividend, so "CBA" must be the
-    same series in week 4 as in week 5. On every date from 2015-12-31 to
+    same series on Day 4 as on Day 5. On every date from 2015-12-31 to
     2025-12-31 where both files have a value, the two must agree to 1e-4
     (both files are rounded to four decimals).
 
     Returns a dict: passed (bool), largest_difference, values_compared,
     values_differing, and the worst column.
     """
-    week5 = pd.read_csv(week5_path, index_col="Date", parse_dates=True)
-    ours = asx.loc[WEEK5_START:WEEK5_END, list(WEEK5_COLUMNS)].rename(columns=WEEK5_COLUMNS)
-    theirs = week5.loc[WEEK5_START:WEEK5_END, list(WEEK5_COLUMNS.values())]
+    day5 = pd.read_csv(day5_path, index_col="Date", parse_dates=True)
+    ours = asx.loc[DAY5_START:DAY5_END, list(DAY5_COLUMNS)].rename(columns=DAY5_COLUMNS)
+    theirs = day5.loc[DAY5_START:DAY5_END, list(DAY5_COLUMNS.values())]
     dates = ours.index.intersection(theirs.index)
     difference = (ours.loc[dates] - theirs.loc[dates]).abs()
     both = ours.loc[dates].notna() & theirs.loc[dates].notna()
@@ -234,16 +236,16 @@ def check_against_week5(asx, week5_path):
     largest = float(np.nanmax(difference.to_numpy())) if both.any().any() else float("nan")
     by_column = difference.max()
     result = {
-        "week5_file": week5_path,
-        "passed": bool(largest <= WEEK5_TOLERANCE + 1e-12),
+        "day5_file": day5_path,
+        "passed": bool(largest <= DAY5_TOLERANCE + 1e-12),
         "largest_difference": largest,
         "values_compared": int(both.sum().sum()),
-        "values_differing": int((difference > WEEK5_TOLERANCE + 1e-12).sum().sum()),
+        "values_differing": int((difference > DAY5_TOLERANCE + 1e-12).sum().sum()),
         "largest_difference_by_column": {k: float(v) for k, v in by_column.items()},
         "dates_only_here": int(len(ours.index.difference(theirs.index))),
-        "dates_only_in_week5": int(len(theirs.index.difference(ours.index))),
+        "dates_only_in_day5": int(len(theirs.index.difference(ours.index))),
     }
-    print(f"agreement with week 5: passed={result['passed']}, "
+    print(f"agreement with Day 5: passed={result['passed']}, "
           f"largest difference {largest:.6f}, {result['values_compared']} values compared")
     return result
 
@@ -272,31 +274,31 @@ def describe(frame):
 # The six files
 # ---------------------------------------------------------------------------
 
-def build_asx(report, cache_path, week5_path):
+def build_asx(report, cache_path, day5_path):
     close = download_in_batches(ASX_TICKERS, ASX_START, ASX_END, "ASX")
     asx = tidy(close)[ASX_TICKERS]
     assert (asx.min() > 0).all(), "a non-positive ASX price"
     source = "fresh download"
     report["asx_cross_check"] = compare_with_cache(asx, cache_path)
 
-    if week5_path and os.path.exists(week5_path):
-        agreement = check_against_week5(asx, week5_path)
+    if day5_path and os.path.exists(day5_path):
+        agreement = check_against_day5(asx, day5_path)
         if not agreement["passed"] and cache_path and os.path.exists(cache_path):
-            print("fresh download disagrees with week 5; trying the cached download")
-            report["asx_week5_check_fresh_download"] = agreement
+            print("fresh download disagrees with Day 5; trying the cached download")
+            report["asx_day5_check_fresh_download"] = agreement
             cached = tidy(pd.read_pickle(cache_path))
             cached = cached.loc[ASX_START:"2025-12-31", ASX_TICKERS]
-            cached_agreement = check_against_week5(cached, week5_path)
+            cached_agreement = check_against_day5(cached, day5_path)
             if cached_agreement["passed"]:
                 asx, agreement, source = cached, cached_agreement, "cache"
             else:
-                report["asx_week5_check"] = cached_agreement
+                report["asx_day5_check"] = cached_agreement
                 raise SystemExit("Neither the fresh ASX download nor the cache agrees "
-                                 "with week 5's snapshot. Stop and report (see A8).")
-        report["asx_week5_check"] = agreement
+                                 "with Day 5's snapshot. Stop and find out why.")
+        report["asx_day5_check"] = agreement
     else:
-        print("week 5 snapshot not found: agreement check skipped")
-        report["asx_week5_check"] = None
+        print("Day 5 snapshot not found: agreement check skipped")
+        report["asx_day5_check"] = None
 
     write_csv(asx, "asx_prices.csv")
     report["asx_prices"] = describe(asx) | {"source": source}
@@ -305,9 +307,8 @@ def build_asx(report, cache_path, week5_path):
 def build_amd(report):
     raw_path = os.path.join(REPO_ROOT, "Lab", "AMD.csv")
     if not os.path.exists(raw_path):
-        print("Lab/AMD.csv is no longer in the working tree (it was replaced by "
-              "data/amd_prices.csv); keeping the committed data/amd_prices.csv. "
-              "To rebuild it, restore Lab/AMD.csv from the Git history first.")
+        print("No file at Lab/AMD.csv: keeping the committed data/amd_prices.csv. "
+              "To rebuild it, put a Yahoo history() file for AMD at that path first.")
         return
     raw = pd.read_csv(raw_path)
     amd = pd.DataFrame({"Date": raw["Date"].str[:10], "AMD": raw["Close"].round(4)})
@@ -499,10 +500,10 @@ def main():
     parser.add_argument("--only", nargs="*", default=None,
                         choices=["asx", "amd", "constituents", "ndx", "factors"],
                         help="build only these parts (ndx includes the benchmarks)")
-    parser.add_argument("--week5",
+    parser.add_argument("--day5", "--week5", dest="day5",
                         default=os.path.join(REPO_ROOT, "..", "FM_portfolio_optimisation",
                                              "data", "asx_prices.csv"),
-                        help="week 5's asx_prices.csv, for the agreement check")
+                        help="Day 5's asx_prices.csv, for the agreement check")
     parser.add_argument("--cache-asx", default=None,
                         help="pickle of an earlier ASX download (cross-check and fallback)")
     parser.add_argument("--cache-ndx", default=None,
@@ -537,7 +538,7 @@ def main():
         build_factors(report, args.cache_french)
         report["ff_momentum_monthly"]["built"] = stamp
     if "asx" in parts:
-        build_asx(report, args.cache_asx, args.week5)
+        build_asx(report, args.cache_asx, args.day5)
         report["asx_prices"]["built"] = stamp
         report["asx_prices"]["yfinance_version"] = yfinance_version
         time.sleep(PAUSE_BETWEEN_BATCHES)

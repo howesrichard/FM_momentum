@@ -2,7 +2,7 @@
 
 For maintainers only. Run from the repository root:
 
-    python3 tools/run_notebooks.py                      # the seven notebooks and the lab
+    python3 tools/run_notebooks.py                      # the seven notebooks and the AI session
     python3 tools/run_notebooks.py 5_repeated_windows.ipynb
 
 Two things this script does that a bare "jupyter nbconvert --execute" does not:
@@ -10,15 +10,19 @@ Two things this script does that a bare "jupyter nbconvert --execute" does not:
 1. It points MATPLOTLIBRC at the settings file packaged with matplotlib, so the
    stored charts do not depend on a matplotlibrc installed on the machine. A
    machine-wide file with a higher dpi makes the stored images several times
-   larger (four notebooks went over 1 MB on the build machine without this).
+   larger (several notebooks went over 1 MB on the build machine without this).
 2. It joins consecutive pieces of the same printed output. The kernel
    sometimes delivers one print loop in several pieces; the text is the same
    either way, and joining the pieces keeps the stored files stable from one
    run to the next.
 
 The notebooks run offline from data/. Cells tagged "raises-exception" are
-deliberate errors; any other error stops the run. The assessment brief is not
-in the list: its code cells are empty stubs and it is stored unexecuted.
+deliberate errors; any other error stops the run. The AI session's test reports
+show failures on purpose: its files are unfinished until a participant works on
+them, so run this on a clean checkout. Two of its cells
+report on sample files that the instructor hands out; without those files in
+ai_session/samples/ the cells run and say so. The assessment brief is not in the list:
+its code cells are empty stubs and it is stored unexecuted.
 """
 
 import json
@@ -38,7 +42,7 @@ NOTEBOOKS = [
     "5_repeated_windows.ipynb",
     "6_costs_and_performance.ipynb",
     "7_alpha_beta_and_the_2009_crash.ipynb",
-    os.path.join("Lab", "Simple_Strategy.ipynb"),
+    os.path.join("ai_session", "AI_3_delegating_to_an_agent.ipynb"),
 ]
 
 

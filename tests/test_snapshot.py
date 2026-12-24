@@ -6,7 +6,7 @@ Run from the repository root with:
     python3 -m pytest
 
 If these fail after a data rebuild, rerun tools/make_check_values.py and
-re-execute the notebooks: the numbers they quote have changed.
+re-execute the notebooks (tools/run_notebooks.py): the numbers they quote have changed.
 """
 
 import importlib.util

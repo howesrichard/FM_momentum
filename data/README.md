@@ -1,8 +1,8 @@
-# Data files for week 4 (FM_momentum)
+# Data files for Day 4 (FM_momentum)
 
-Every notebook in this repository runs from the files in this folder, so the week works offline
+Every notebook in this repository runs from the files in this folder, so the day works offline
 and gives the same numbers for everyone. The files were built by `tools/build_data.py` on
-23 December 2026 (maintainers only; students do not run it).
+23 December 2026 (maintainers only; participants do not run it).
 
 Each file is described below in the same layout. Redistribution terms for every file are for the
 course owner to confirm.
@@ -22,9 +22,9 @@ Columns and units: Date (YYYY-MM-DD), then BHP.AX, CBA.AX, CSL.AX, WES.AX, WOW.A
                    Australian dollars per share or unit, four decimals.
 Price basis:       adjusted close (dividends and splits; not the price that traded on the day)
 Missing values:    1: STW.AX on 24 October 2025. Left empty in the file, never filled.
-Caveats:           STW.AX is the SPDR S&P/ASX 200 ETF. It is the "market" in this week's ASX
+Caveats:           STW.AX is the SPDR S&P/ASX 200 ETF. It is the "market" in today's ASX
                    regressions because, being adjusted, it is a total return series.
-                   Week 5 has a file of the same name with different columns (ASX codes without
+                   Day 5 has a file of the same name with different columns (ASX codes without
                    ".AX", a different set of securities, from 2015-12-31).
                    Yahoo re-adjusts past prices after every dividend, so a later download gives
                    slightly different numbers.
@@ -33,14 +33,14 @@ Caveats:           STW.AX is the SPDR S&P/ASX 200 ETF. It is the "market" in thi
 
 Which download is in the file. Two downloads were made on 23 December 2026, less than an hour apart. The
 file holds the **earlier** one (kept by the course as a cached copy), not the one
-`tools/build_data.py` made when it ran. The reason is the agreement check with week 5 described
+`tools/build_data.py` made when it ran. The reason is the agreement check with Day 5 described
 next: the two downloads differ by at most 0.0012% of a price (Yahoo's adjusted prices carry
 floating-point noise), which after rounding to four decimals moved two values by 0.0002, more than
 the check allows. The earlier download passes the check.
 
-Agreement with week 5. `CBA` must be the same series in week 4 as in week 5
+Agreement with Day 5. `CBA` must be the same series on Day 4 as on Day 5
 (FM_portfolio_optimisation). `tools/build_data.py` compares the five shared shares (BHP, CBA, CSL,
-WES, WOW) with week 5's `data/asx_prices.csv` on every date from 31 December 2015 to
+WES, WOW) with Day 5's `data/asx_prices.csv` on every date from 31 December 2015 to
 31 December 2025 where both files have a value. Result for the committed file: **passed**; 12,655
 values compared; largest difference 0.0001 (the last decimal place); the two files have the same
 dates over that period.
@@ -48,22 +48,21 @@ dates over that period.
 ### amd_prices.csv
 
 ```text
-What it is:        Daily closing price of Advanced Micro Devices (AMD), used by the lab and by the
-                   alignment example in notebook 1.
-Source:            Derived from Lab/AMD.csv, the file this repository used to hold, which was
+What it is:        Daily closing price of Advanced Micro Devices (AMD), used by the
+                   alignment example in notebook 1, by AI session 3 and by the lab.
+Source:            Derived from a larger file, not in this repository, which was
                    yfinance history() output for AMD (Yahoo Finance). That file's own retrieval
                    date was not recorded; its last row is 16 January 2026.
 Retrieved:         Derived on 23 December 2026. (Snapshot date: on or after 16 January 2026.)
 How it was made:   python3 tools/build_data.py, which did
-                   raw = pd.read_csv("Lab/AMD.csv")
+                   raw = pd.read_csv("Lab/AMD.csv")      # the larger file
                    amd = pd.DataFrame({"Date": raw["Date"].str[:10], "AMD": raw["Close"].round(4)})
-                   Lab/AMD.csv has since been removed from the working tree (it is in the Git
-                   history); the script keeps this file as it is when Lab/AMD.csv is absent.
+                   Without the larger file the script leaves this file as it is.
 Shape:             11,554 rows by 1 column; 17 March 1980 to 16 January 2026.
 Columns and units: Date (YYYY-MM-DD), AMD. US dollars per share, four decimals.
 Price basis:       close adjusted for splits; the source file records no dividends
 Missing values:    None.
-Caveats:           US trading days, which differ from ASX trading days (notebook 1 section 7).
+Caveats:           US trading days, which differ from ASX trading days (notebook 1, section 6).
                    Redistribution terms: for the course owner to confirm.
 ```
 
@@ -83,7 +82,8 @@ Price basis:       not a price file
 Missing values:    None.
 Caveats:           101 tickers for 100 companies: Alphabet has two share classes (GOOG, GOOGL).
                    This is the membership of December 2025. Applying it to earlier years is
-                   survivorship bias, which notebook 4 measures. The index has changed since.
+                   survivorship bias, which notebook 4, section 4, measures. The index has
+                   changed since.
                    Redistribution terms: for the course owner to confirm.
 ```
 
@@ -240,4 +240,5 @@ The notebooks run from these files. Live downloads are optional (`USE_LIVE_DATA 
 notebook) and give different numbers, because Yahoo re-adjusts past prices and the French library
 revises its files. Rerunning `tools/build_data.py` changes the numbers quoted in the notebooks; if
 you do, also run `python3 tools/make_check_values.py` and `python3 -m pytest`, and re-execute the
-notebooks. All course snapshots are meant to be refreshed together, once a year.
+notebooks with `python3 tools/run_notebooks.py`, which uses fixed chart settings. All course
+snapshots are meant to be refreshed together, once a year.

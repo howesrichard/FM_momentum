@@ -23,7 +23,7 @@ sys.path.insert(0, REPO_ROOT)
 
 import backtest_tools as bt  # noqa: E402
 
-# The shared constants of the week's notebooks.
+# The shared constants of the day's notebooks.
 TICKER = "CBA.AX"
 MARKET = "STW.AX"
 ENTRY_WINDOW = 20
@@ -294,7 +294,7 @@ def main():
         "ndx_cagr": bt.cagr(benchmarks["^NDX"].pct_change()),
     }
 
-    # --- the original loop (notebook 5 section 2) --------------------------
+    # --- the original loop (notebook 5 section G2) -------------------------
     old = original_loop(prices_full)
     last_date = prices_full.index[-1]
     values["original_loop"] = {
