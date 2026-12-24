@@ -111,7 +111,7 @@ The eleven questions under "Decisions needed" were settled as follows.
 - **Moved after class in the refit**, with nothing cut: slicing by date, `ewm`, two panels, a log axis and markers (NB1 G1 to G5); trading a day later (ex 3), buy and sell markers and the function that refuses to look ahead (NB2); the industry context, explanations, indicators and references (NB3); the original chart, the call to `bt.momentum_window` with its checks, the "cleaning" step and the choices of window (NB4); the uncertainty of a Sharpe ratio, the chained strategy and the break-even cost (NB6); the scatter chart, four of the regressions, the rolling beta, 1932 and the lessons of the crash (NB7).
 - **"Using AI well"**, a section of NB6 in the rebuild, is now section 2 of AI3.
 - **The size of `data/ndx_prices.csv`** (X11): see the table.
-- **Terms of use of the data.** `data/README.md` records the source of every file. Redistribution terms are marked there as still to be confirmed.
+- **Terms of use of the data.** `data/README.md` records the source of every file. It tells readers to check the provider's terms before redistributing.
 
 ### How the rewrite was checked
 

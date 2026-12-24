@@ -4,8 +4,8 @@ Every notebook in this repository runs from the files in this folder, so the day
 and gives the same numbers for everyone. The files were built by `tools/build_data.py` on
 23 December 2026 (maintainers only; participants do not run it).
 
-Each file is described below in the same layout. Redistribution terms for every file are for the
-course owner to confirm.
+Each file is described below in the same layout. Check the provider's terms before you copy or
+redistribute a file.
 
 ### asx_prices.csv
 
@@ -28,7 +28,7 @@ Caveats:           STW.AX is the SPDR S&P/ASX 200 ETF. It is the "market" in tod
                    ".AX", a different set of securities, from 2015-12-31).
                    Yahoo re-adjusts past prices after every dividend, so a later download gives
                    slightly different numbers.
-                   Redistribution terms: for the course owner to confirm.
+                   Check the provider's terms before redistributing.
 ```
 
 Which download is in the file. Two downloads were made on 23 December 2026, less than an hour apart. The
@@ -63,7 +63,7 @@ Columns and units: Date (YYYY-MM-DD), AMD. US dollars per share, four decimals.
 Price basis:       close adjusted for splits; the source file records no dividends
 Missing values:    None.
 Caveats:           US trading days, which differ from ASX trading days (notebook 1, section 6).
-                   Redistribution terms: for the course owner to confirm.
+                   Check the provider's terms before redistributing.
 ```
 
 ### ndx_constituents.csv
@@ -84,7 +84,7 @@ Caveats:           101 tickers for 100 companies: Alphabet has two share classes
                    This is the membership of December 2025. Applying it to earlier years is
                    survivorship bias, which notebook 4, section 4, measures. The index has
                    changed since.
-                   Redistribution terms: for the course owner to confirm.
+                   Check the provider's terms before redistributing.
 ```
 
 ### ndx_prices.csv
@@ -108,7 +108,7 @@ Missing values:    78 columns are complete. 18 columns are empty before the tick
 Caveats:           Adjusted prices can be far from the price that traded: the lowest value in
                    the file is about 0.20 (NVDA in August 2010).
                    Five of the 101 tickers have no column (see below).
-                   Redistribution terms: for the course owner to confirm.
+                   Check the provider's terms before redistributing.
 ```
 
 Tickers Yahoo no longer serves (build date 23 December 2026). Five tickers in
@@ -153,7 +153,7 @@ Missing values:    None.
 Caveats:           QQQ is the capitalisation-weighted Nasdaq-100 ETF and QQEW the equal-weighted
                    one. Both held the index's true membership through time, which is why they
                    are the honest comparison in notebook 4. ^NDX leaves out dividends.
-                   Redistribution terms: for the course owner to confirm.
+                   Check the provider's terms before redistributing.
 ```
 
 Cross-check against the cached download made earlier the same day: largest relative difference
@@ -190,7 +190,7 @@ Caveats:           Paper portfolios: no trading costs, no borrowing fees, not a 
                    The library revises its files; a later download can differ.
                    Each source file ends with the line
                    "Copyright 2026 Eugene F. Fama and Kenneth R. French".
-                   Redistribution terms: for the course owner to confirm.
+                   Check the provider's terms before redistributing.
 ```
 
 What `mom` is, quoted from the header of `F-F_Momentum_Factor.csv` as downloaded:
@@ -231,7 +231,6 @@ Columns and units: Decimals unless a key says otherwise (0.05 is 5%); floats rou
 Price basis:       not a price file
 Missing values:    None.
 Caveats:           tests/test_snapshot.py checks that the module reproduces these values.
-                   Redistribution terms: for the course owner to confirm.
 ```
 
 ## Using these files

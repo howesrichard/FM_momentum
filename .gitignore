@@ -1,6 +1,12 @@
+# Written by the notebooks and the AI session
 output/
 *.html
 *.pdf
+
+# The day's lab, saved here by participants: it is not part of this repository
+*_lab[0-9]*.ipynb
+
+# Python and Jupyter housekeeping
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

@@ -9,13 +9,22 @@ numbers, measure return and risk, and separate alpha from beta with a regression
 an AI session in which you delegate a coding task to an agent and decide whether to accept the
 result.
 
+## The six days
+
+| Day | Repository | Subject |
+|---|---|---|
+| 1 | [FM_intro](https://github.com/howesrichard/FM_intro) | Python, pandas and Git: the tools for the rest of the course |
+| 2 | [FM_equity_research](https://github.com/howesrichard/FM_equity_research) | Data and valuation: prices, financial statements, a discounted cash flow model, Excel and a PDF report |
+| 3 | [FM_yield_curve](https://github.com/howesrichard/FM_yield_curve) | Classes, bank bills and bonds, and a zero curve bootstrapped from market yields |
+| **4 (today)** | **[FM_momentum](https://github.com/howesrichard/FM_momentum)** | **Backtesting done properly, with momentum as the case study** |
+| 5 | [FM_portfolio_optimisation](https://github.com/howesrichard/FM_portfolio_optimisation) | Building portfolios from data, and what goes wrong |
+| 6 | [FM_options](https://github.com/howesrichard/FM_options) | Pricing options three ways, and an introduction to machine learning |
+
 ## Before the day
 
-Day 4 of 6. Day 3 was FM_yield_curve and Day 5 is FM_portfolio_optimisation.
-
-- **Pre-work**: the FM_intro app, completed before Day 1.
-- **Day 1 (FM_intro)**: functions and your own module, loops, DataFrames with `loc` and `iloc`,
-  `pct_change`, charts.
+- **Pre-work**: the [FM_intro app](https://howesrichard.github.io/FM_intro/python_basics_app/), completed before
+  Day 1: functions, loops, lists and dictionaries, the terminal and Git.
+- **Day 1 (FM_intro)**: your own module, DataFrames with `loc` and `iloc`, `pct_change`, charts.
 - **Day 2 (FM_equity_research)**: `assert`, tables indexed by date, adjusted against unadjusted
   prices, why volatility is annualised with a square root, and how to specify a task for an AI
   assistant.
@@ -92,17 +101,20 @@ collapsed solutions. The after-class times are estimates.
 If you do one thing after class, make it notebook 5: it shows how a bug hides inside thousands of
 results, and how little evidence those results hold.
 
-**The assessed assignment** is in [Assessment/assignment.ipynb](Assessment/assignment.ipynb). It is
-briefed at 16:30. It uses two things that are not covered in class: `ewm` for the MACD option
+## The assessed assignment
+
+[Assessment/assignment.ipynb](Assessment/assignment.ipynb) is the brief. It is introduced at 16:30, and
+the work is done after class. It uses two things that are not covered in class: `ewm` for the MACD option
 (notebook 1, section G3) and a price chart with buy and sell markers (notebook 2, section G1).
 
 ## The lab
 
 **Day 4 Lab 1: buying the dip** (13:30, 40 minutes, in pairs). You write a rule that buys after
 every fall, the opposite of the morning's momentum rules, keep a record of every trade, and compare
-three ways of measuring its return. The labs are not in this repository. The instructor posts
-the lab at the morning break. Save it in this repository's top folder, beside `backtest_tools.py`,
-and open it before 13:30. It reads `data/amd_prices.csv`, which is already here.
+three ways of measuring its return. The labs are not in this repository. The instructor posts the
+lab at the morning break. Save it in this repository's top folder, beside `backtest_tools.py`, and
+open it before 13:30. It reads `data/amd_prices.csv`, which is already here. Git ignores the lab
+file, so your answers are not committed by accident.
 
 ## The AI session
 
@@ -122,8 +134,10 @@ conventions for an AI assistant.
 onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
 understand your code and be able to explain any line of it when asked. And anything you submit must
 say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Today's AI session, at 15:35, is
-about delegating a whole task to an agent and reviewing what comes back.
+passwords or other people's personal information into an assistant.
+
+Today's AI session, at 15:35, is about delegating a whole task to an agent and reviewing what comes
+back.
 
 ## Getting started in a Codespace
 
@@ -150,7 +164,7 @@ Where a notebook can also download live data, the cell is switched off with
 `USE_LIVE_DATA = False`. Set it to `True` to try the download. Results from live data differ from
 the outputs saved in the notebooks, because Yahoo re-adjusts past prices after every dividend.
 
-## The module, tests and tools
+## The modules, tests and tools
 
 [backtest_tools.py](backtest_tools.py) is the day's shared module. Most of its functions are first
 written step by step in a notebook, then imported with `import backtest_tools as bt`.
@@ -184,8 +198,8 @@ exports as slides, with `jupyter nbconvert 3_momentum_evidence.ipynb --to slides
 
 ## Glossary additions
 
-Terms new today. The FM_intro README has the glossary for the basics (ticker, library, notebook,
-Codespace).
+Terms new today. They add to the glossaries of the earlier days. The basics (ticker, library, module,
+notebook, Codespace) are in the FM_intro README.
 
 | Term | Meaning in this course |
 |---|---|
@@ -202,16 +216,16 @@ Codespace).
 | **formation period, holding period, skip month** | The months used to rank; the months the portfolio is held; a month left out between them. |
 | **equity curve** | The value through time of one dollar following the strategy. |
 | **trade, round trip** | A trade is one change of position. A round trip is an entry and its exit. |
-| **basis point** | One hundredth of one per cent: 10 basis points is 0.10%. |
+| **basis point** | One hundredth of one per cent, 0.0001: 10 basis points is 0.10%. |
 | **CAGR** | Compound annual growth rate: the constant yearly return that gives the same end value. |
 | **Sharpe ratio** | Annualised mean return above the risk-free rate, divided by annualised volatility. |
 | **drawdown, maximum drawdown** | The fall of the equity curve below its previous peak; the largest such fall. |
 | **alpha, beta** | From a regression of strategy returns on market returns: beta is market exposure, alpha the average return not explained by it. |
-| **standard error, t-statistic** | The uncertainty of an estimate; the estimate divided by its standard error. |
-| **in-sample, out-of-sample** | In-sample: the data used to choose a rule or its parameters. Out-of-sample: later data that the choice never saw. |
+| **standard error, t-statistic** | The standard deviation of an estimate, which says how uncertain it is; the estimate divided by its standard error. |
+| **in-sample, out-of-sample** | In-sample: the data used to make a choice, such as a rule, its parameters or a portfolio. Out-of-sample: data that the choice never saw. |
 | **benchmark** | What the strategy is compared with. It should be something you could have held and built the same way (total return, same weighting). |
 | **adjusted price** | A past price rescaled for later dividends and splits so that returns are right; it is not the price that traded on the day. |
-| **specification** | A written description of a task that another person, or an assistant, can carry out without guessing: purpose, inputs, outputs, rules, a worked example, tests and limits. |
+| **specification** | A written description of a task that leaves nothing to guess: what goes in, what comes out, the method, the edge cases and what not to do. For an agent, add a purpose, a worked example, the tests and the files it may change. |
 | **acceptance test** | A test, written before the work is done, that the work must pass to be accepted. |
 | **branch** | In Git, a separate line of work. Changes on a branch leave `main` as it was until you merge them. |
 
@@ -236,4 +250,4 @@ module `backtest_tools.py`, its public names and the data files kept their names
 
 ## Licence
 
-See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
