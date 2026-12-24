@@ -51,14 +51,14 @@ Times are a guide, and the instructor may move them.
 | 10:00 | 24 | The rule, the signal, and the position (with 5 minutes **hands-on**) | Notebook 2, sections 1 to 4 |
 | 10:24 | 6 | Time in hand | |
 | 10:30 | 15 | *Break* | |
-| 10:45 | 17 | The equity curve, the backtest without the lag, counting trades, the functions | Notebook 2, sections 5 to 8 |
-| 11:02 | 8 | **Hands-on**: the rule on BHP | Notebook 2, exercise 1 |
+| 10:45 | 16 | The equity curve, the backtest without the lag, counting trades, the functions | Notebook 2, sections 5 to 8 |
+| 11:01 | 9 | **Hands-on**: the rule on BHP | Notebook 2, exercise 1 |
 | 11:10 | 20 | Lecture: what momentum is, the evidence, short selling, how a backtest misleads | Notebook 3, sections 1 to 4, and exercise 1 |
 | 11:30 | 21 | One window on the Nasdaq-100: winners and losers (with 4 minutes **hands-on**) | Notebook 4, sections 1 to 3 |
 | 11:51 | 9 | Survivorship and the benchmark; what did we find? | Notebook 4, sections 4 to 6 |
 | 12:00 | 6 | Lecture: two results from many start dates | Notebook 5, Part A |
 | 12:06 | 13 | Total return is not enough; growth per year (with 3 minutes **hands-on**) | Notebook 6, sections 1 and 2 |
-| 12:19 | 11 | Time in hand; the lab is handed out | |
+| 12:19 | 11 | Time in hand | |
 | 12:30 | 60 | *Lunch* | |
 | 13:30 | 40 | **Lab**: buying the dip | Day 4 Lab 1 |
 | 14:10 | 22 | Volatility, the Sharpe ratio, drawdown (3 minutes **hands-on**), one table, costs | Notebook 6, sections 3 to 7 |
@@ -100,9 +100,9 @@ briefed at 16:30. It uses two things that are not covered in class: `ewm` for th
 
 **Day 4 Lab 1: buying the dip** (13:30, 40 minutes, in pairs). You write a rule that buys after
 every fall, the opposite of the morning's momentum rules, keep a record of every trade, and compare
-three ways of measuring its return. The labs are not in this repository. The instructor distributes
-the lab just before lunch. Save it in this repository's top folder, beside `backtest_tools.py`. It
-reads `data/amd_prices.csv`, which is already here.
+three ways of measuring its return. The labs are not in this repository. The instructor posts
+the lab at the morning break. Save it in this repository's top folder, beside `backtest_tools.py`,
+and open it before 13:30. It reads `data/amd_prices.csv`, which is already here.
 
 ## The AI session
 
@@ -111,8 +111,8 @@ reads `data/amd_prices.csv`, which is already here.
 its tests, hand the task to an agent in GitHub Copilot, and review what it did with Git, the tests
 and a value you kept back. Then you find the look-ahead bias in a generated backtest. The folder
 also holds a specification template, a review checklist and a sample backtest to review. The
-instructor hands out two more sample files at the start of the session, so it can be done without
-Copilot. The file
+instructor makes two more sample files available during the session: one for pairs who work without
+Copilot, and one for everyone to save after class, for section G2. The file
 [.github/copilot-instructions.md](.github/copilot-instructions.md) holds this repository's
 conventions for an AI assistant.
 
@@ -224,7 +224,7 @@ table to follow an older reference. The exercises kept their numbers.
 | Notebook | Old section: new section |
 |---|---|
 | `1_time_series_pandas.ipynb` | 1: 1 and G2; 2: 2 (slicing by date is G1); 3: 3; 4: 4; 5: 5 (rolling volatility is G5); 6: G3; 7: 6 and G4; 8: 7 and G5; 9: 8 |
-| `2_signal_backtest.ipynb` | 1 to 7: unchanged; 8: G1; 9: 8 and G2; 10: G3 |
+| `2_signal_backtest.ipynb` | 1 to 7: unchanged; 8: G1; 9: 8, G1 and G2; 10: G3 |
 | `3_momentum_evidence.ipynb` | 1: G1; 2: 1; 3: 2; 4: G2; 5: 3; 6: G3; 7: 4; 8: G4; 9: G5 |
 | `4_cross_sectional_momentum.ipynb` | 1: 1 and G1; 2: G2; 3: 2 and G3; 4: 3; 5: G4; 6(a) and 6(b): 4; 6(c): G5; 6(d): G6; 7: 5 and G5; 8: 6 |
 | `5_repeated_windows.ipynb` | 1 to 9: G1 to G9 |
