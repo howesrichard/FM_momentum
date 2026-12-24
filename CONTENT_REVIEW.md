@@ -401,11 +401,11 @@ The content review's original row for the committed key quoted the first four ch
 
 ## Rewrite status
 
-Added during the rewrite of 23 December 2026. The findings above are left as written. This section records what the rewrite has done about each of them and what is waiting for the course owner. The specification the rewrite follows is `REWRITE_BLUEPRINT.md` in the repository root; its section 6 maps every finding to the notebook or file that deals with it.
+Added during the rewrite of 23 December 2026. The findings above are left as written. This section records what the rewrite has done about each of them and what is waiting for the course owner. The table below maps every finding to the notebook or file that deals with it.
 
 ### Status of every finding
 
-The rewrite is complete: the shared module, data, tests and environment files, the seven teaching notebooks (`1_time_series_pandas.ipynb` to `7_alpha_beta_and_the_2009_crash.ipynb`), the lab and the minimal edits to the assessment brief. An independent verification pass then ran everything from a fresh environment with the network blocked, and its points were fixed (`REWRITE_BLUEPRINT.md` section 12). "nb4 s6" below means notebook 4, section 6.
+The rewrite is complete: the shared module, data, tests and environment files, the seven teaching notebooks (`1_time_series_pandas.ipynb` to `7_alpha_beta_and_the_2009_crash.ipynb`), the lab and the minimal edits to the assessment brief. An independent verification pass then ran everything from a fresh environment with the network blocked, and its points were fixed. A second verification pass followed; what it found and what was done is under "Second verification pass" below. "nb4 s6" below means notebook 4, section 6.
 
 Status words: **Closed** (dealt with in the files), **Part** (the teaching side is done and the rest waits for the owner), **Owner** (not changed, by decisions 7 and 8; set out in the Owner box below), **Gone** (the content the finding was about no longer exists).
 
@@ -479,7 +479,14 @@ Status words: **Closed** (dealt with in the files), **Part** (the teaching side 
 | X11 | Part | `Lab/AMD.csv` (1.09 MB) is replaced by `data/amd_prices.csv` (0.21 MB). Folder and file capitalisation is unchanged on purpose. `data/ndx_prices.csv` is about 1.97 MB and is kept as a plain CSV so that students can open it. |
 | X12 | Closed | Australian spelling; no em dashes in new text (the brief's original headings keep theirs). |
 
-**For the owner, beyond the brief:** the week's self-study time is now estimated at about 8.8 hours core and about 10.2 hours with the optional parts, which is above the 8 hours aimed for. The README table has the figures for each notebook. Whether to accept that or mark more as optional (the natural candidates are in notebook 7) is a workload decision.
+**For the owner, beyond the brief: workload and the teaching day.** The week's self-study time is estimated at about 8.8 hours core and about 10.2 hours with the optional parts (the README table has the figures for each notebook), plus a 1.5-hour lab. These are estimates, not measured times. If the course is delivered as six consecutive eight-hour days with lectures and hands-on work, the core as built does not fit one day, and the README still describes the repository as "Week 4 of 6" of self-study. This is a delivery decision for the owner and has not been made here: nothing has been cut and no further section has been marked optional. The parts that could be marked optional or set as reading before or after the day, with what each would need:
+
+- Notebook 7, section 4(a) (a fund that is 1.5 times the market). A later cell in section 4(c) uses its result (`fit_levered`), so that cell would need a small change.
+- Notebook 7, "Beta through time" in section 6. No later code depends on it.
+- Notebook 3, section 4 (why momentum might exist). Prose only; no later code depends on it.
+- Notebook 5, the comparison of four chains at the end of section 8. No later code depends on it, but one recap bullet quotes its result and would need rewording.
+
+Together these are perhaps 40 minutes (a guess, not a measurement), which is not enough on its own to fit the core into one day with a lab; a larger choice (for example notebooks 1 and 3 as preparation before the day) is needed.
 
 **Lab solutions.** A complete, executed solutions notebook for the lab exists. It is withheld and is not in this repository, in any commit or branch, because whether the lab is assessed is open (item J below). The course owner holds it.
 
@@ -526,3 +533,23 @@ Cell numbers below are those used in the findings above, that is, the brief as i
 > **K. AI wording and where the statement goes.** The added "Using AI assistants" cell is the course-wide paragraph (in the README) and asks teams to state how AI was used (decision C5). Confirm the paragraph, and choose the form of the statement. The cross-check recommends one form for the whole course: a file `AI_USE.md` in the team repository (week 2 proposes columns Date, Who, Tool, Used for, How it was checked). Until then the brief says only "Include your statement of AI use with your submission." Also confirm that the "Before you start" pointer cell and this cell may be added to the brief at all (they add no requirement that is marked).
 >
 > **L. The committed key (E27, C11).** Revocation at the provider is still outstanding and is the key owner's action.
+
+### Second verification pass
+
+Added on 24 December 2026. A second independent pass re-ran the install, the tests, every notebook and every collapsed solution from a fresh environment with the network blocked, and recomputed the quoted numbers with separate code. What it raised and what was done:
+
+| Point | What was done |
+|---|---|
+| Notebook 7, section 6: "34 percentage points of that came in April alone" treated compounding returns as if they add | Reworded: April alone was a loss of about 34%. |
+| This file referred to a specification file that is not in the repository | The two references are removed. |
+| Workload against one eight-hour teaching day | Not changed; set out for the owner above. |
+| Stored chart sizes depend on the machine's matplotlib settings | `tools/run_notebooks.py` added: it re-executes the notebooks with matplotlib's packaged settings and joins split pieces of printed output. The README's "Other files" table says to use it. |
+| Notebook 3: "1927 to 1989, the period up to 1989"; "was not luck" | Reworded: "1927 to 1989"; "is very unlikely to be luck". |
+| Notebook 6, section 2: "only in the fourth decimal place" | Reworded: "by less than 0.01 percentage points". |
+| `tools/make_check_values.py` stamped the day it was run | It now keeps the recorded date when the values have not changed. |
+| Chart labels | Notebook 2's equity charts say "Value of 1 AUD invested", as notebook 1 does; the lab's price chart says "Price (USD)". `bt.plot_trades` keeps "Price" because it is used for any share. |
+| The old loop was not reproduced by a test | `tests/test_snapshot.py` now runs the old loop and compares its counts, mean and standard deviation with the recorded values. |
+| The heading "Using AI assistants" is followed by the same words in bold | Left: the paragraph is the course-wide standard text. |
+| The brief's Owner box skipped J and L | A line in the box now points here for both. |
+| Lab: buy-and-hold profit hard-coded 100 shares | A named constant, `SHARES_HELD`. |
+| `data/ndx_prices.csv` is 1.97 MB | Left as a plain CSV (see X11). |

@@ -85,7 +85,7 @@ Other files:
 | `backtest_tools.py` | The week's shared module. Each function is first written step by step in a notebook, then imported with `import backtest_tools as bt` |
 | `tests/` | `pytest` checks of the module against values worked out by hand, and of the data files |
 | `data/` | The price and factor files the notebooks read; `data/README.md` describes each one |
-| `tools/` | Maintainers' scripts that build the data files. Students do not run them |
+| `tools/` | Maintainers' scripts: `build_data.py` and `make_check_values.py` build the data files, and `run_notebooks.py` re-executes the notebooks so that the saved outputs do not depend on one machine's chart settings. Students do not run them |
 | `output/` | Created when a notebook writes a file; it is not committed |
 
 ## Data

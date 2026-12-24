@@ -9,6 +9,7 @@ If these fail after a data rebuild, rerun tools/make_check_values.py and
 re-execute the notebooks: the numbers they quote have changed.
 """
 
+import importlib.util
 import json
 import os
 
@@ -350,6 +351,31 @@ def test_original_loop_counts_are_consistent(ndx, check):
     assert truncated_formation == expected["truncated_formation"]
     assert expected["exact_zeros"] == expected["one_row_holding"] == expected["near_zeros"]
     assert expected["truncated_holding"] > expected["truncated_formation"]
+
+
+def test_original_loop_is_reproduced(ndx, check):
+    # Run the old loop itself (kept in tools/make_check_values.py, bug
+    # included) and compare what it produces with the recorded values.
+    tool_path = os.path.join(os.path.dirname(bt.DATA_DIR), "tools", "make_check_values.py")
+    spec = importlib.util.spec_from_file_location("make_check_values", tool_path)
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+
+    expected = check["original_loop"]
+    prices_full = ndx.dropna(axis=1)
+    old = tool.original_loop(prices_full)
+    last_date = prices_full.index[-1]
+
+    assert len(old) == expected["start_dates"]
+    assert int((old["outcome"] == 0).sum()) == expected["exact_zeros"]
+    assert int((old["outcome"].abs() < 0.01).sum()) == expected["near_zeros"]
+    assert int((old["holding_rows"] == 1).sum()) == expected["one_row_holding"]
+    assert int((old["intended_holding_end"] > last_date).sum()) == expected["truncated_holding"]
+    assert int((old["intended_signal_end"] > last_date).sum()) == expected["truncated_formation"]
+    assert int(old["signal_rows"].iloc[-1]) == expected["last_start_signal_rows"]
+    assert int(old["holding_rows"].iloc[-1]) == expected["last_start_holding_rows"]
+    assert np.isclose(old["outcome"].mean(), expected["mean_dollars"], rtol=1e-9, atol=1e-4)
+    assert np.isclose(old["outcome"].std(), expected["std_dollars"], rtol=1e-9, atol=1e-4)
 
 
 def test_factor_statistics(check):

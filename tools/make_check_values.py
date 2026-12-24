@@ -167,6 +167,24 @@ def original_loop(prices_full, num_positions=10, signal_months=6, trading_months
     return pd.DataFrame(rows).set_index("start")
 
 
+def keep_built_date(tidy_values, path):
+    """Keep the recorded "built" date when nothing but that date would change.
+
+    Without this, running the script on another day changes one line of the
+    JSON although no number has changed.
+    """
+    if not os.path.exists(path):
+        return tidy_values
+    with open(path) as handle:
+        recorded = json.load(handle)
+    recorded_built = recorded.get("meta", {}).get("built")
+    trial = json.loads(json.dumps(tidy_values))
+    trial["meta"]["built"] = recorded_built
+    if trial == recorded:
+        tidy_values["meta"]["built"] = recorded_built
+    return tidy_values
+
+
 def main():
     values = {"notes": NOTES}
 
@@ -446,8 +464,9 @@ def main():
     }
 
     path = os.path.join(bt.DATA_DIR, "check_values.json")
+    tidy_values = keep_built_date(tidy(values), path)
     with open(path, "w") as handle:
-        json.dump(tidy(values), handle, indent=2, allow_nan=False)
+        json.dump(tidy_values, handle, indent=2, allow_nan=False)
         handle.write("\n")
     print(f"wrote {path}")
 
