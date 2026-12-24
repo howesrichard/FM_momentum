@@ -1,0 +1,639 @@
+{
+  "notes": {
+    "general": "Decimals unless a key says otherwise (0.05 is 5%). Dates are YYYY-MM-DD. Built by tools/make_check_values.py from the files in data/.",
+    "cba_breakout": "close = bt.load_prices('asx_prices')['CBA.AX']; signal = bt.breakout_signal(close, 20, 10); result = bt.backtest_signal(close, signal). Strategy measures use result['strategy_return'] and buy-and-hold measures use result['asset_return'] (first row 0.0), risk-free rate 0. total_return_no_lag is the deliberately wrong signal * asset_return. time_in_market is result['position'].mean(). never_true_without_shift is (close > close.rolling(20).max()).sum(). january_2020_rows is len(close.loc['2020-01-01':'2020-01-31']).",
+    "single_window": "prices_full = prices.dropna(axis=1). bt.momentum_window(prices_full, '2016-06-30', formation_months=12, holding_months=24, n=5). long_end, losers_end and universe_end are end values per 1.0 invested; universe_window_end is the same call on prices (the window-by-window universe, n_universe_window names). qqq_end, qqew_end and ndx_end are the benchmarks rebased to 1.0 at the formation end. long_short_profit is per 1.0 a side (multiply by CAPITAL for dollars). nvda_final_weight is NVDA's share of the winners' value on the last holding day. The skip1 entries use skip_months=1.",
+    "survivorship": "CAGR over the whole file. ew_universe_cagr is bt.cagr of prices_full.pct_change().mean(axis=1) (equal dollars, rebalanced daily); the others are bt.cagr of each benchmark's pct_change().",
+    "original_loop": "The loop of the old rolling_window.ipynb, kept as original_loop() in tools/make_check_values.py: start dates prices_full.index[0:-12]; signal window prices_full[start : start + 6 months - 1 day]; ten highest and ten lowest on last row over first row; holding window prices_full[signal_end : signal_end + 12 months - 1 day]; outcome = long value - short value on the last row, in dollars, with 1,000,000 a side. exact_zeros counts outcomes == 0; near_zeros counts abs(outcome) < 0.01 dollars (floating point can leave a one-row window a tiny fraction of a cent from zero); one_row_holding counts holding windows of a single row. truncated_holding: the intended holding end is after the last date in the data. truncated_formation: the intended signal end is after the last date.",
+    "repeated": "results = bt.repeated_windows(prices_full) (6 months, 12 months, n=10). std is the sample standard deviation. naive_t = mean / (std / sqrt(n)). lag1_autocorrelation = results['long_short_return'].autocorr(lag=1). mean_qqew_12m and mean_qqq_12m: the mean over the same windows of the benchmark's return from formation_end to holding_end. month_end_windows: formation ends that are the last trading day of their month in the price index.",
+    "non_overlapping": "For each first formation end F in 2011-01-31, 2011-04-30, 2011-07-31, 2011-10-31: ends = [bt.trading_day_on_or_before(index, F + pd.DateOffset(months=12 * k)) for k = 0, 1, ...] while the end is in results.index; then the long_short_return of results.loc[ends].",
+    "chained": "daily, windows = bt.chained_windows(prices_full, '2011-01-31'). Measures are bt.performance_summary(daily), by column, risk-free rate 0.",
+    "regression": "Each entry is bt.alpha_beta(strategy, market). ASX: returns = bt.simple_returns(bt.load_prices('asx_prices')); market is returns['STW.AX'] or returns['CBA.AX']; the breakout series is result['strategy_return']. levered_market is 1.5 * returns['STW.AX'] on returns['STW.AX'] (a perfect fit, so alpha is zero to rounding error and its t-statistic means nothing). window_winners_on_qqq: daily pct_change of the single window's long_values on QQQ's pct_change. chained_*: columns of daily on QQQ's pct_change. alpha_annual = alpha * 252.",
+    "factors": "factors = bt.load_factors(). Sub-periods: full; 1927_1989 = .loc[:'1989-12']; 1990_on = .loc['1990-01':]; 2000_on = .loc['2000-01':]; 2010_07_2021_06 = .loc['2010-07':'2021-06']. mom_mean is per month; mom_t = mean / (std / sqrt(n)). mom_alpha_full and mom_beta_full: bt.alpha_beta(factors['mom'], factors['mkt_rf'], periods_per_year=12); alpha is per month. mom_max_drawdown_since_2000: bt.max_drawdown(factors['mom'].loc['2000-01':]).",
+    "crash_2009": "table: factors.loc['2008-09':'2009-12'] as decimals. Cumulative returns compound the monthly returns; 'market' is mkt_rf + rf (the market's total return). mom_beta_2009: bt.alpha_beta on the twelve months of 2009."
+  },
+  "meta": {
+    "built": "2026-12-23",
+    "yfinance_version": "1.9.0",
+    "pandas_version": "3.1.2"
+  },
+  "asx": {
+    "rows": 4045,
+    "first_date": "2010-01-04",
+    "last_date": "2025-12-31",
+    "missing": {
+      "BHP.AX": 0,
+      "CBA.AX": 0,
+      "CSL.AX": 0,
+      "WES.AX": 0,
+      "WOW.AX": 0,
+      "STW.AX": 1
+    }
+  },
+  "cba_breakout": {
+    "total_return": 1.191829,
+    "buy_hold_total_return": 5.433947,
+    "trades": 193,
+    "entries": 97,
+    "exits": 96,
+    "time_in_market": 0.483066,
+    "total_return_no_lag": 39.875644,
+    "total_return_lag2": 0.508874,
+    "total_return_cost10": 0.807086,
+    "cagr": 0.050103,
+    "buy_hold_cagr": 0.122968,
+    "volatility": 0.11786,
+    "buy_hold_volatility": 0.201935,
+    "sharpe": 0.474015,
+    "buy_hold_sharpe": 0.675495,
+    "max_drawdown": -0.192393,
+    "buy_hold_max_drawdown": -0.390158,
+    "break_even_cost_bps": 40.593244,
+    "never_true_without_shift": 0,
+    "january_2020_rows": 21
+  },
+  "ndx": {
+    "rows": 2768,
+    "columns": 96,
+    "complete_columns": 78,
+    "no_data": [
+      "ARM",
+      "CEG",
+      "EA",
+      "GEHC",
+      "WBD"
+    ],
+    "late_starters": {
+      "ABNB": "2020-12-10",
+      "APP": "2021-04-15",
+      "CRWD": "2019-06-12",
+      "DASH": "2020-12-09",
+      "DDOG": "2019-09-19",
+      "FANG": "2012-10-12",
+      "FER": "2012-08-13",
+      "KHC": "2015-07-06",
+      "META": "2012-05-18",
+      "NXPI": "2010-08-06",
+      "PANW": "2012-07-20",
+      "PDD": "2018-07-26",
+      "PLTR": "2020-09-30",
+      "PYPL": "2015-07-06",
+      "SHOP": "2015-05-20",
+      "TEAM": "2015-12-09",
+      "WDAY": "2012-10-12",
+      "ZS": "2018-03-16"
+    }
+  },
+  "single_window": {
+    "dates": {
+      "formation_start": "2015-06-30",
+      "signal_end": "2016-06-30",
+      "formation_end": "2016-06-30",
+      "holding_end": "2018-06-29"
+    },
+    "n_universe_full": 78,
+    "n_universe_window": 85,
+    "winners": [
+      "NVDA",
+      "AMD",
+      "AMZN",
+      "IDXX",
+      "XEL"
+    ],
+    "losers": [
+      "INSM",
+      "ALNY",
+      "STX",
+      "WDC",
+      "REGN"
+    ],
+    "formation_returns": {
+      "NVDA": 1.371157,
+      "AMD": 1.141667,
+      "AMZN": 0.648552,
+      "IDXX": 0.447771,
+      "XEL": 0.441327,
+      "INSM": -0.596233,
+      "ALNY": -0.537082,
+      "STX": -0.44552,
+      "WDC": -0.374406,
+      "REGN": -0.31541
+    },
+    "long_end": 2.761951,
+    "losers_end": 1.898383,
+    "universe_end": 1.778166,
+    "universe_window_end": 1.792748,
+    "qqq_end": 1.62561,
+    "qqew_end": 1.460373,
+    "ndx_end": 1.59377,
+    "long_short_profit": 0.863568,
+    "winners_skip1": [
+      "NVDA",
+      "AMD",
+      "AMZN",
+      "GOOG",
+      "TTWO"
+    ],
+    "losers_skip1": [
+      "INSM",
+      "STX",
+      "ALNY",
+      "WDC",
+      "MU"
+    ],
+    "long_end_skip1": 3.021445,
+    "losers_end_skip1": 2.463018,
+    "nvda_adjusted_price": 1.1493,
+    "nvda_final_weight": 0.368023
+  },
+  "survivorship": {
+    "ew_universe_cagr": 0.285727,
+    "qqew_cagr": 0.186012,
+    "qqq_cagr": 0.224997,
+    "ndx_cagr": 0.213912
+  },
+  "original_loop": {
+    "start_dates": 2756,
+    "exact_zeros": 113,
+    "near_zeros": 113,
+    "one_row_holding": 113,
+    "truncated_holding": 364,
+    "truncated_formation": 111,
+    "mean_dollars": -12213.899263,
+    "std_dollars": 329842.387337,
+    "last_start_signal_rows": 13,
+    "last_start_holding_rows": 1
+  },
+  "repeated": {
+    "n_windows": 2388,
+    "first_end": "2011-01-03",
+    "last_end": "2020-06-29",
+    "mean_winners": 0.369477,
+    "mean_losers": 0.381701,
+    "mean_universe": 0.281192,
+    "mean_long_short": -0.012224,
+    "median_long_short": -0.02601,
+    "std_long_short": 0.350948,
+    "share_positive": 0.457705,
+    "naive_t": -1.702135,
+    "lag1_autocorrelation": 0.961742,
+    "mean_qqew_12m": 0.173012,
+    "mean_qqq_12m": 0.214387,
+    "month_end_windows": 113,
+    "month_end_mean_long_short": -0.011341
+  },
+  "non_overlapping": [
+    {
+      "first_end": "2011-01-31",
+      "n": 10,
+      "mean": 0.172543,
+      "std": 0.395584,
+      "t": 1.379297,
+      "ends": [
+        "2011-01-31",
+        "2012-01-31",
+        "2013-01-31",
+        "2014-01-31",
+        "2015-01-30",
+        "2016-01-29",
+        "2017-01-31",
+        "2018-01-31",
+        "2019-01-31",
+        "2020-01-31"
+      ]
+    },
+    {
+      "first_end": "2011-04-29",
+      "n": 10,
+      "mean": -0.05535,
+      "std": 0.364822,
+      "t": -0.479773,
+      "ends": [
+        "2011-04-29",
+        "2012-04-30",
+        "2013-04-30",
+        "2014-04-30",
+        "2015-04-30",
+        "2016-04-29",
+        "2017-04-28",
+        "2018-04-30",
+        "2019-04-30",
+        "2020-04-30"
+      ]
+    },
+    {
+      "first_end": "2011-07-29",
+      "n": 9,
+      "mean": -0.165098,
+      "std": 0.355912,
+      "t": -1.391622,
+      "ends": [
+        "2011-07-29",
+        "2012-07-31",
+        "2013-07-31",
+        "2014-07-31",
+        "2015-07-31",
+        "2016-07-29",
+        "2017-07-31",
+        "2018-07-31",
+        "2019-07-31"
+      ]
+    },
+    {
+      "first_end": "2011-10-31",
+      "n": 9,
+      "mean": 0.076023,
+      "std": 0.305799,
+      "t": 0.745811,
+      "ends": [
+        "2011-10-31",
+        "2012-10-31",
+        "2013-10-31",
+        "2014-10-31",
+        "2015-10-30",
+        "2016-10-31",
+        "2017-10-31",
+        "2018-10-31",
+        "2019-10-31"
+      ]
+    }
+  ],
+  "chained": {
+    "first_end": "2011-01-31",
+    "last_formation_end": "2020-01-24",
+    "last_holding_end": "2021-01-22",
+    "n_windows": 10,
+    "n_days": 2511,
+    "total_return": {
+      "winners": 25.033834,
+      "losers": 8.838713,
+      "universe": 9.731687,
+      "long_short": 1.304031
+    },
+    "cagr": {
+      "winners": 0.386951,
+      "losers": 0.25791,
+      "universe": 0.268926,
+      "long_short": 0.087374
+    },
+    "volatility": {
+      "winners": 0.264427,
+      "losers": 0.235757,
+      "universe": 0.194383,
+      "long_short": 0.205743
+    },
+    "sharpe": {
+      "winners": 1.37059,
+      "losers": 1.091913,
+      "universe": 1.323496,
+      "long_short": 0.510316
+    },
+    "max_drawdown": {
+      "winners": -0.336875,
+      "losers": -0.330087,
+      "universe": -0.310192,
+      "long_short": -0.461955
+    },
+    "windows": [
+      {
+        "formation_end": "2011-01-31",
+        "holding_end": "2012-01-31",
+        "long_return": -0.082832,
+        "losers_return": 0.115237,
+        "universe_return": 0.125668
+      },
+      {
+        "formation_end": "2012-01-31",
+        "holding_end": "2013-01-31",
+        "long_return": 0.348839,
+        "losers_return": 0.10393,
+        "universe_return": 0.189621
+      },
+      {
+        "formation_end": "2013-01-31",
+        "holding_end": "2014-01-31",
+        "long_return": 1.229125,
+        "losers_return": 0.316632,
+        "universe_return": 0.477257
+      },
+      {
+        "formation_end": "2014-01-31",
+        "holding_end": "2015-01-30",
+        "long_return": 0.262229,
+        "losers_return": 0.177525,
+        "universe_return": 0.220757
+      },
+      {
+        "formation_end": "2015-01-30",
+        "holding_end": "2016-01-29",
+        "long_return": 0.04209,
+        "losers_return": -0.04725,
+        "universe_return": 0.020971
+      },
+      {
+        "formation_end": "2016-01-29",
+        "holding_end": "2017-01-27",
+        "long_return": 0.807736,
+        "losers_return": 0.35969,
+        "universe_return": 0.407133
+      },
+      {
+        "formation_end": "2017-01-27",
+        "holding_end": "2018-01-26",
+        "long_return": 0.408356,
+        "losers_return": 0.545083,
+        "universe_return": 0.426205
+      },
+      {
+        "formation_end": "2018-01-26",
+        "holding_end": "2019-01-25",
+        "long_return": -0.090465,
+        "losers_return": 0.193621,
+        "universe_return": 0.044362
+      },
+      {
+        "formation_end": "2019-01-25",
+        "holding_end": "2020-01-24",
+        "long_return": 0.441503,
+        "losers_return": 0.529819,
+        "universe_return": 0.395192
+      },
+      {
+        "formation_end": "2020-01-24",
+        "holding_end": "2021-01-22",
+        "long_return": 1.150151,
+        "losers_return": 0.41032,
+        "universe_return": 0.488497
+      }
+    ]
+  },
+  "regression": {
+    "cba_on_stw": {
+      "alpha_annual": 0.055641,
+      "alpha_t": 1.659714,
+      "beta": 1.025022,
+      "beta_se": 0.01433,
+      "r_squared": 0.558791,
+      "n_obs": 4042
+    },
+    "bhp_on_stw": {
+      "alpha_annual": 0.013633,
+      "alpha_t": 0.27006,
+      "beta": 1.168612,
+      "beta_se": 0.021578,
+      "r_squared": 0.420627,
+      "n_obs": 4042
+    },
+    "breakout_on_stw": {
+      "alpha_annual": 0.030479,
+      "alpha_t": 1.130628,
+      "beta": 0.322266,
+      "beta_se": 0.011523,
+      "r_squared": 0.1622,
+      "n_obs": 4042
+    },
+    "breakout_on_cba": {
+      "alpha_annual": 0.009463,
+      "alpha_t": 0.395378,
+      "beta": 0.340211,
+      "beta_se": 0.007459,
+      "r_squared": 0.339774,
+      "n_obs": 4044
+    },
+    "window_winners_on_qqq": {
+      "alpha_annual": 0.201264,
+      "alpha_t": 1.431955,
+      "beta": 1.364491,
+      "beta_se": 0.063741,
+      "r_squared": 0.477718,
+      "n_obs": 503
+    },
+    "chained_winners_on_qqq": {
+      "alpha_annual": 0.135406,
+      "alpha_t": 2.825453,
+      "beta": 1.099999,
+      "beta_se": 0.015264,
+      "r_squared": 0.674252,
+      "n_obs": 2511
+    },
+    "chained_losers_on_qqq": {
+      "alpha_annual": 0.063939,
+      "alpha_t": 1.378569,
+      "beta": 0.937542,
+      "beta_se": 0.014773,
+      "r_squared": 0.616168,
+      "n_obs": 2511
+    },
+    "chained_universe_on_qqq": {
+      "alpha_annual": 0.063917,
+      "alpha_t": 3.361088,
+      "beta": 0.93687,
+      "beta_se": 0.006057,
+      "r_squared": 0.905081,
+      "n_obs": 2511
+    },
+    "chained_long_short_on_qqq": {
+      "alpha_annual": 0.071467,
+      "alpha_t": 1.107426,
+      "beta": 0.162457,
+      "beta_se": 0.020555,
+      "r_squared": 0.024293,
+      "n_obs": 2511
+    },
+    "levered_market": {
+      "alpha_annual": 0.0,
+      "alpha_t": 0.0,
+      "beta": 1.5,
+      "beta_se": 0.0,
+      "r_squared": 1.0,
+      "n_obs": 4042
+    }
+  },
+  "factors": {
+    "rows": 1198,
+    "first_month": "1927-01-31",
+    "last_month": "2026-10-31",
+    "mom_mean": {
+      "full": 0.006101,
+      "1927_1989": 0.007107,
+      "1990_on": 0.004379,
+      "2000_on": 0.001804,
+      "2010_07_2021_06": 0.001891
+    },
+    "mom_t": {
+      "full": 4.492059,
+      "1927_1989": 4.150157,
+      "1990_on": 1.964173,
+      "2000_on": 0.633619,
+      "2010_07_2021_06": 0.616994
+    },
+    "mom_months": {
+      "full": 1198,
+      "1927_1989": 756,
+      "1990_on": 442,
+      "2000_on": 322,
+      "2010_07_2021_06": 132
+    },
+    "worst_months": [
+      {
+        "month": "1932-08-31",
+        "mom": -0.5261
+      },
+      {
+        "month": "1932-07-31",
+        "mom": -0.4563
+      },
+      {
+        "month": "2009-04-30",
+        "mom": -0.3436
+      },
+      {
+        "month": "1939-09-30",
+        "mom": -0.3145
+      },
+      {
+        "month": "2001-01-31",
+        "mom": -0.2536
+      },
+      {
+        "month": "1938-06-30",
+        "mom": -0.2487
+      },
+      {
+        "month": "1931-06-30",
+        "mom": -0.1754
+      },
+      {
+        "month": "1933-04-30",
+        "mom": -0.1705
+      }
+    ],
+    "mom_beta_full": -0.30008,
+    "mom_beta_full_se": 0.024086,
+    "mom_alpha_full": 0.00817,
+    "mom_alpha_full_se": 0.001289,
+    "mom_volatility": 0.162836,
+    "mom_max_drawdown_since_2000": -0.577765,
+    "mom_max_drawdown_since_2000_trough": "2009-09-30",
+    "mom_max_drawdown_since_2000_peak": "2008-11-30",
+    "mom_max_drawdown_since_2000_recovered": false
+  },
+  "crash_2009": {
+    "table": {
+      "2008-09": {
+        "mkt_rf": -0.0935,
+        "losers": -0.2606,
+        "winners": -0.1523,
+        "mom": 0.0078
+      },
+      "2008-10": {
+        "mkt_rf": -0.172,
+        "losers": -0.2591,
+        "winners": -0.152,
+        "mom": 0.0784
+      },
+      "2008-11": {
+        "mkt_rf": -0.0774,
+        "losers": -0.2025,
+        "winners": -0.0762,
+        "mom": 0.0726
+      },
+      "2008-12": {
+        "mkt_rf": 0.0177,
+        "losers": 0.0423,
+        "winners": 0.008,
+        "mom": -0.0508
+      },
+      "2009-01": {
+        "mkt_rf": -0.0809,
+        "losers": -0.0935,
+        "winners": -0.1205,
+        "mom": -0.0216
+      },
+      "2009-02": {
+        "mkt_rf": -0.1014,
+        "losers": -0.259,
+        "winners": -0.0558,
+        "mom": 0.0434
+      },
+      "2009-03": {
+        "mkt_rf": 0.0901,
+        "losers": 0.4466,
+        "winners": 0.0547,
+        "mom": -0.118
+      },
+      "2009-04": {
+        "mkt_rf": 0.1017,
+        "losers": 0.4506,
+        "winners": -0.0012,
+        "mom": -0.3436
+      },
+      "2009-05": {
+        "mkt_rf": 0.0521,
+        "losers": 0.2321,
+        "winners": 0.0177,
+        "mom": -0.1254
+      },
+      "2009-06": {
+        "mkt_rf": 0.0042,
+        "losers": -0.0611,
+        "winners": 0.0306,
+        "mom": 0.054
+      },
+      "2009-07": {
+        "mkt_rf": 0.0774,
+        "losers": 0.1245,
+        "winners": 0.0563,
+        "mom": -0.0561
+      },
+      "2009-08": {
+        "mkt_rf": 0.0333,
+        "losers": 0.2513,
+        "winners": 0.002,
+        "mom": -0.0911
+      },
+      "2009-09": {
+        "mkt_rf": 0.0408,
+        "losers": 0.0888,
+        "winners": 0.0468,
+        "mom": -0.0483
+      },
+      "2009-10": {
+        "mkt_rf": -0.0253,
+        "losers": -0.1333,
+        "winners": -0.0383,
+        "mom": 0.0258
+      },
+      "2009-11": {
+        "mkt_rf": 0.0563,
+        "losers": 0.0492,
+        "winners": 0.0649,
+        "mom": 0.0039
+      },
+      "2009-12": {
+        "mkt_rf": 0.028,
+        "losers": 0.0129,
+        "winners": 0.0536,
+        "mom": 0.0297
+      }
+    },
+    "cum_mar_may": {
+      "market": 0.26388,
+      "losers": 1.585485,
+      "winners": 0.07208,
+      "mom": -0.493655
+    },
+    "cum_jul08_feb09": {
+      "market": -0.410038,
+      "losers": -0.699747,
+      "winners": -0.510667,
+      "mom": 0.024596
+    },
+    "mom_beta_2009": -1.079165,
+    "mom_beta_2009_se": 0.424127,
+    "mom_1932": {
+      "1932-07": -0.4563,
+      "1932-08": -0.5261
+    }
+  }
+}
